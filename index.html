@@ -774,6 +774,33 @@ const DEMO={
   contact:"📧 rebiyaismail86@gmail.com<br>📱 +92 312 045 2699<br>🔗 <a href='https://linkedin.com/in/rebiya-ismail-b3b5252ba/' target='_blank' style='color:var(--blue)'>LinkedIn</a><br>⌥ <a href='https://github.com/rebiyamalik' target='_blank' style='color:var(--blue)'>GitHub</a>"
 };
 
+const OMNI_FAQS = [
+  { q: /who is rebiya|about rebiya|tell me about|introduce rebiya|background/,
+    a: "<strong>Rebiya Ismail</strong> is a Mathematics student at Bahauddin Zakariya University (BZU), CASPAM, with interests and practical work across web development, AI tools, automation, data analysis, and design. She brings an analytical, math-oriented approach to technical problem-solving." },
+  { q: /education|degree|study|studying|university|bzu|cas(pam)?|qualification/,
+    a: "Rebiya is pursuing a <strong>BS in Mathematics</strong> at Bahauddin Zakariya University (BZU), Multan, in the CASPAM department. She completed Pre-Engineering at KIPS College, Multan." },
+  { q: /skill|tech stack|technologies|programming language|what can she do/,
+    a: "<strong>Development:</strong> Python, PHP, JavaScript, HTML, CSS, SQL.<br><strong>AI & data:</strong> LLM APIs, RAG concepts, prompt engineering, NumPy, SymPy, data analysis.<br><strong>Automation & design:</strong> n8n, API integration, Git/GitHub, Figma, Canva." },
+  { q: /project|portfolio work|what has she built|code meet|math chatbot|inventory|chess/,
+    a: "Projects and work featured in Rebiya's portfolio include:<br>• <strong>CODE MEET 2025</strong> — an event platform.<br>• <strong>Math Chatbot</strong> — a maths-focused chatbot project.<br>• <strong>Omni-Agent</strong> — this portfolio assistant.<br>Explore her <a href='https://github.com/rebiyamalik' target='_blank' rel='noopener' style='color:var(--blue)'>GitHub profile</a> for more work." },
+  { q: /experience|freelanc|client|worked/,
+    a: "Rebiya's portfolio describes freelance work in full-stack development, data analysis, graphic design, and editing. Her work includes responsive websites, dashboards, Excel reports, resumes, posters, and presentations." },
+  { q: /hire|available|services|work with|offer|collaborat/,
+    a: "Rebiya is interested in opportunities involving web development, AI-assisted tools, workflow automation, data analysis, and UI/UX or visual design. Share your project details through her email or LinkedIn to discuss a possible collaboration." },
+  { q: /contact|email|reach|linkedin|github/,
+    a: "📧 <a href='mailto:rebiyaismail86@gmail.com' style='color:var(--blue)'>rebiyaismail86@gmail.com</a><br>🔗 <a href='https://www.linkedin.com/in/rebiya-ismail-b3b5252ba/' target='_blank' rel='noopener' style='color:var(--blue)'>LinkedIn</a><br>⌥ <a href='https://github.com/rebiyamalik' target='_blank' rel='noopener' style='color:var(--blue)'>GitHub</a>" },
+  { q: /where.*(based|live)|location|multan|pakistan/,
+    a: "Rebiya is based in Multan, Pakistan." },
+  { q: /urdu|language|languages/,
+    a: "Yes! Omni-Agent can respond in English or Urdu. آپ اردو میں بھی سوال پوچھ سکتے ہیں۔" }
+];
+
+function matchOmniFAQ(text) {
+  const q = text.toLowerCase();
+  const match = OMNI_FAQS.find(item => item.q.test(q));
+  return match ? match.a : null;
+}
+
 function demoReply(t){
   const q=t.toLowerCase();
   if(q.match(/about|who|rebiya|background|math|cgpa|university|bzu/))return DEMO.about;
