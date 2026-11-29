@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Evidence-based overview of machine learning topics found in student progress reports.">
+<title>Machine Learning Coverage | Rebiya Ismail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--muted:#64748b;--blue:#2563eb;--blue2:#dbeafe;--line:#e2e8f0;--green:#15803d;--greenbg:#dcfce7;--amber:#a16207;--amberbg:#fef3c7;--violet:#6d28d9;--violetbg:#ede9fe;--shadow:0 12px 34px rgba(15,23,42,.06)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0%,#e0eaff 0,transparent 30%),var(--bg);color:var(--ink);font:15px/1.6 'DM Sans',sans-serif}a{color:inherit}.top{padding:22px max(22px,calc((100% - 1160px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font:800 15px Outfit;color:var(--blue);letter-spacing:.04em;text-decoration:none}.back{font-weight:700;text-decoration:none;color:var(--muted);font-size:13px}.hero{max-width:1160px;margin:32px auto 24px;padding:30px 24px 42px}.eyebrow{font:500 11px 'DM Mono';letter-spacing:.15em;text-transform:uppercase;color:var(--blue)}h1{font:800 clamp(36px,6vw,64px)/1.02 Outfit;margin:13px 0 14px;letter-spacing:-.04em}.lead{max-width:760px;color:#475569;font-size:17px}.hero-note{margin-top:22px;padding:13px 16px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;color:#1e40af;font-size:13px;max-width:850px}.wrap{max-width:1160px;margin:0 auto;padding:0 24px 72px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:12px 0 30px}.stat,.panel,.topic{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:20px}.stat strong{display:block;font:800 30px Outfit;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:34px 0 15px}.section-head h2{font:700 25px Outfit;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.panel{padding:22px;margin-bottom:18px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}.search{flex:1;min-width:210px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;outline:none}.search:focus{border-color:var(--blue)}select{padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:var(--ink)}.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topic{padding:17px 18px;box-shadow:none}.topic-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.topic h3{font:700 16px Outfit;margin:0 0 3px}.topic small{color:var(--muted);font-size:12px}.count{font:500 13px 'DM Mono';color:var(--blue);white-space:nowrap}.bar{height:7px;background:#edf2f7;border-radius:10px;overflow:hidden;margin:13px 0 7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa);border-radius:10px}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.tag{display:inline-block;border-radius:6px;padding:3px 8px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-top:9px}.core{background:var(--greenbg);color:var(--green)}.extra{background:var(--violetbg);color:var(--violet)}.eval{background:var(--amberbg);color:var(--amber)}.topic-note{font-size:12px;color:var(--muted);margin-top:9px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.list{margin:10px 0 0;padding-left:19px;color:#475569}.list li{margin:6px 0}.callout{border-left:3px solid var(--blue);padding:12px 15px;background:#eff6ff;border-radius:0 10px 10px 0;color:#334155;font-size:13px}.foot{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px;margin-top:32px}.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted)}@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.topic-grid,.two-col{grid-template-columns:1fr}.hero{margin-top:12px}.section-head{display:block}.top{padding:18px 22px}}@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat{padding:15px}.stat strong{font-size:25px}.wrap{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">REBIYA ISMAIL</a><a class="back" href="index.html">← Back to portfolio</a></header>
+<section class="hero">
+<div class="eyebrow">Machine Learning · Progress Overview</div>
+<h1>What has been<br><span style="color:var(--blue)">covered so far?</span></h1>
+<p class="lead">A report-based snapshot of machine learning concepts and algorithms appearing in the submitted student progress reports. Explore the topics, compare their frequency, and distinguish core coverage from additional methods.</p>
+<div class="hero-note"><strong>How to read this:</strong> Counts represent the number of report files in which a term appears—not verified unique students, teaching hours, mastery, or formal course completion. A mention alone does not prove that every student studied or implemented the method.</div>
+</section>
+<main class="wrap">
+<div class="stats">
+<div class="stat"><strong>65</strong><span>Files reviewed in the ZIP archive</span></div>
+<div class="stat"><strong>6</strong><span>Most frequently mentioned core areas / methods</span></div>
+<div class="stat"><strong>10</strong><span>Additional algorithms identified</span></div>
+<div class="stat"><strong>8</strong><span>Evaluation measures / techniques tracked</span></div>
+</div>
+<div class="section-head"><div><div class="eyebrow">01 / Core coverage</div><h2>Foundational topics & algorithms</h2><p>Report-file mention counts for the main concepts and models.</p></div></div>
+<div class="panel">
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="Search a topic or algorithm…" aria-label="Search topics"><select id="group" aria-label="Filter category"><option value="all">All categories</option><option value="core">Core coverage</option><option value="extra">Additional algorithms</option><option value="eval">Model evaluation</option></select></div>
+<div id="topics" class="topic-grid"></div>
+</div>
+<div class="section-head"><div><div class="eyebrow">02 / Learning workflow</div><h2>Practical ML workflow</h2><p>Other recurring subject areas found in the reports.</p></div></div>
+<div class="two-col">
+<section class="panel"><h3 style="font:700 18px Outfit;margin:0">Data preparation</h3><ul class="list"><li>Data cleaning and preprocessing</li><li>Feature engineering and feature selection</li><li>Preparing training and testing datasets</li><li>Handling relevant input variables for prediction</li></ul></section>
+<section class="panel"><h3 style="font:700 18px Outfit;margin:0">Model development</h3><ul class="list"><li>Model training and testing</li><li>Model comparison and selection</li><li>Hyperparameter tuning (mentioned in a small number of reports)</li><li>Overfitting and underfitting considerations</li></ul></section>
+</div>
+<div class="section-head"><div><div class="eyebrow">03 / Applied use cases</div><h2>Where students are applying ML</h2><p>Examples of practical project themes in the reports.</p></div></div>
+<div class="panel">
+<div class="two-col">
+<ul class="list"><li>Stockout risk prediction</li><li>Demand forecasting</li><li>Product expiry and waste-risk prediction</li></ul>
+<ul class="list"><li>SKU and product classification</li><li>Anomaly detection</li><li>Inventory and business-risk analysis</li></ul>
+</div>
+</div>
+<div class="section-head"><div><div class="eyebrow">04 / Interpretation</div><h2>What this evidence tells us</h2></div></div>
+<div class="panel">
+<div class="callout"><strong>Strongest evidence:</strong> Classification, regression, Decision Trees, Random Forest, and Logistic Regression appear repeatedly across the reports. Data preparation, feature work, and model evaluation also recur as part of project workflows.</div>
+<div class="two-col" style="margin-top:18px">
+<div><h3 style="font:700 16px Outfit">Frequently represented</h3><p style="color:var(--muted);font-size:13px">These concepts and algorithms have the highest report-file mention counts in this archive. This suggests they are common in the documented work, not necessarily that they were formally taught to every student.</p></div>
+<div><h3 style="font:700 16px Outfit">Less frequently represented</h3><p style="color:var(--muted);font-size:13px">Methods such as PCA, Neural Networks, CatBoost, LightGBM, and HistGradientBoosting appear in very few files. Their low counts should not be interpreted as proof they were not taught.</p></div>
+</div>
+</div>
+<div class="section-head"><div><div class="eyebrow">05 / Scope & limitations</div><h2>Evidence, not an official syllabus audit</h2></div></div>
+<div class="panel">
+<ul class="list">
+<li>The source archive contains 65 files, including duplicate or overlapping reports; counts are file-level.</li>
+<li>Keyword matching can count a topic even when it is mentioned as a proposal, comparison, or future plan.</li>
+<li>Some reports describe implementation, while others describe intended work. This dashboard does not treat every mention as completed implementation.</li>
+<li>No separate official course algorithm list was included in the ZIP. This page therefore summarizes what appears in the reports rather than claiming full syllabus coverage.</li>
+</ul>
+</div>
+<footer class="foot">Prepared from the student progress-report ZIP archive · 65 files inspected · Portfolio: Rebiya Ismail</footer>
+</main>
+<script>
+const data=[
+{name:"Classification",group:"core",count:32,desc:"Classification tasks and models are repeatedly described."},
+{name:"Regression",group:"core",count:28,desc:"Regression methods and prediction tasks."},
+{name:"Decision Tree",group:"core",count:26,desc:"Tree-based decision modelling."},
+{name:"Random Forest",group:"core",count:26,desc:"Ensemble tree method used in several project reports."},
+{name:"Logistic Regression",group:"core",count:15,desc:"Binary / categorical prediction method."},
+{name:"K-Nearest Neighbors (KNN)",group:"extra",count:6,desc:"Additional classification method."},
+{name:"XGBoost",group:"extra",count:6,desc:"Gradient-boosted tree algorithm."},
+{name:"Support Vector Machine (SVM)",group:"extra",count:3,desc:"Margin-based classification method."},
+{name:"Gradient Boosting",group:"extra",count:3,desc:"Boosting approach mentioned in project work."},
+{name:"Isolation Forest",group:"extra",count:3,desc:"Unsupervised anomaly-detection method; some mentions are plans."},
+{name:"Naive Bayes",group:"extra",count:2,desc:"Probabilistic classification method."},
+{name:"LightGBM",group:"extra",count:1,desc:"Boosting framework."},
+{name:"CatBoost",group:"extra",count:1,desc:"Boosting framework."},
+{name:"HistGradientBoosting",group:"extra",count:1,desc:"Histogram-based gradient boosting."},
+{name:"Principal Component Analysis (PCA)",group:"extra",count:1,desc:"Dimensionality-reduction method."},
+{name:"Neural Networks",group:"extra",count:1,desc:"Neural-network topic mention."},
+{name:"Confusion Matrix",group:"eval",count:7,desc:"Classification evaluation."},
+{name:"Precision",group:"eval",count:12,desc:"Classification evaluation metric."},
+{name:"Recall",group:"eval",count:18,desc:"Classification evaluation metric."},
+{name:"F1-score",group:"eval",count:12,desc:"Classification evaluation metric."},
+{name:"ROC-AUC",group:"eval",count:4,desc:"Threshold-independent classification evaluation."},
+{name:"MAE",group:"eval",count:3,desc:"Regression error metric."},
+{name:"RMSE",group:"eval",count:3,desc:"Regression error metric."},
+{name:"Hyperparameter tuning",group:"eval",count:3,desc:"Model optimization / tuning mentioned."}
+];
+const labels={core:"Core coverage",extra:"Additional algorithm",eval:"Evaluation"};
+const search=document.getElementById("search"),group=document.getElementById("group"),root=document.getElementById("topics");
+function render(){const q=search.value.toLowerCase().trim(),g=group.value;const filtered=data.filter(x=>(g==="all"||x.group===g)&&(x.name.toLowerCase().includes(q)||x.desc.toLowerCase().includes(q)));root.innerHTML=filtered.length?filtered.map(x=>'<article class="topic"><div class="topic-top"><div><h3>'+x.name+'</h3><small>'+x.desc+'</small></div><div class="count">'+x.count+' / 65</div></div><div class="bar"><i style="width:'+Math.max(2,x.count/65*100)+'%"></i></div><div class="meta"><span>'+((x.count/65)*100).toFixed(1)+'% of report files</span><span>File mentions</span></div><span class="tag '+x.group+'">'+labels[x.group]+'</span></article>').join(""):'<div class="empty">No matching topics found.</div>'}
+search.addEventListener("input",render);group.addEventListener("change",render);render();
+</script>
+</body>
+</html>
