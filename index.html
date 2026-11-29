@@ -365,6 +365,66 @@ footer{text-align:center;padding:22px;font-size:.72rem;color:var(--slate4);lette
   .nav-links li:not(:last-child):not(:nth-last-child(2)){display:inline-block;}
   .orbital-wrap{transform:scale(0.48); transform-origin:top center; margin-bottom:-280px;}
 }
+
+/* Consistent layout and alignment */
+html{scroll-padding-top:92px}
+body{min-width:320px}
+nav{min-height:72px;gap:24px}
+.nav-links{justify-content:center;gap:clamp(12px,2vw,26px)}
+.wrap{width:min(100%,1200px);margin-inline:auto;padding:clamp(64px,7vw,92px) clamp(20px,5vw,56px)}
+.slabel{display:flex;width:fit-content}
+.shead{max-width:100%;text-align:left}
+.about-grid{align-items:center;gap:clamp(28px,5vw,64px)}
+.about-grid>*{min-width:0}
+.bento{align-items:stretch;grid-auto-flow:row}
+.bc{min-width:0;height:100%}
+.bc1{grid-column:1/-1;align-items:center}
+.bc2{grid-column:1/span 7}
+.bc3{grid-column:8/-1}
+.content-card-grid{align-items:stretch}
+.content-card{height:100%;display:flex;flex-direction:column;align-items:flex-start}
+.content-card p{margin-top:0}
+.skill-cats,.edu-grid{align-items:stretch}
+.skill-cat,.edu-card{height:100%;min-width:0}
+.clinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.clink{max-width:100%;overflow-wrap:anywhere}
+#contact .cbox{text-align:center}
+@media(max-width:1024px){
+ nav{padding:14px 24px}
+ .wrap{padding:72px 32px}
+ .bc2{grid-column:1/span 1}
+ .bc3{grid-column:2/span 1}
+}
+@media(max-width:768px){
+ nav{position:sticky;top:0;flex-direction:column;align-items:center;gap:10px;padding:12px 16px}
+ .nav-links{width:100%;justify-content:center;flex-wrap:wrap;gap:8px 14px}
+ .nav-links a{font-size:.68rem}
+ .wrap{padding:56px 22px}
+ .about-grid{grid-template-columns:1fr;gap:24px}
+ .bento{grid-template-columns:1fr}
+ .bc1,.bc2,.bc3{grid-column:1/-1}
+ .bc1{display:flex;flex-direction:column;align-items:stretch;padding:28px 22px;gap:20px}
+ .content-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .orbital-wrap{margin-inline:auto}
+ .cbox{width:100%}
+}
+@media(max-width:520px){
+ .wrap{padding:48px 16px}
+ .hero-tag{max-width:100%;justify-content:center;text-align:center;padding:7px 14px}
+ .hero-name,.hero-g1,.hero-g2{font-size:clamp(2.8rem,15vw,4rem)}
+ .cta-row{width:100%;padding:0 12px}
+ .cta-row a{width:100%;text-align:center}
+ .content-card-grid{grid-template-columns:1fr}
+ .nav-links{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:3px 2px 8px}
+ .nav-links li{flex:0 0 auto}
+ .nav-links::-webkit-scrollbar{display:none}
+ .clink{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <!-- Google tag (gtag.js) -->
@@ -409,7 +469,6 @@ footer{text-align:center;padding:22px;font-size:.72rem;color:var(--slate4);lette
     <li><a href="#stack">Stack</a></li>
     <li><a href="#artifacts">Artifacts</a></li>
     <li><a href="#achievements">Achievements</a></li>
-    <li><a href="#resume">Resume</a></li>
     <li><a href="https://github.com/rebiyamalik" target="_blank" rel="noopener" class="nav-pill">⌥GitHub ↗</a></li>
     <li><a href="https://www.linkedin.com/in/rebiya-ismail-b3b5252ba/" target="_blank" rel="noopener" class="nav-pill">LinkedIn ↗</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -427,7 +486,6 @@ footer{text-align:center;padding:22px;font-size:.72rem;color:var(--slate4);lette
   <p class="hero-sub"><strong>I am a Full-Stack Developer, Data Analyst, and Financial Analyst</strong> with a strong foundation in mathematics, financial analysis, and technology. I build digital solutions, analyze complex datasets, and transform data into meaningful business insights.</p>
   <div class="cta-row">
     <a href="#projects" class="btn1"><strong>View Work</strong></a>
-    <a href="#resume" class="btn2"><strong>View Resume</strong></a>
   </div>
 </section>
 
@@ -633,96 +691,6 @@ footer{text-align:center;padding:22px;font-size:.72rem;color:var(--slate4);lette
       <h3>Executive Member — ZDS &amp; ZBDS</h3>
       <p>Served as an Executive Member of the Zakariyan Debating Society and Zakariyan Blood Donating Society.</p>
     </article>
-  </div>
-</div>
-
-<div class="wrap reveal" id="resume">
-  <div class="slabel">Resume</div>
-  <h2 class="shead">Full Background.</h2>
-  <div class="resume-wrap">
-    <div class="resume-header">
-      <div><div class="resume-name">Rebiya Ismail</div><div class="resume-title">Full-Stack Developer | UI/UX Designer | AI Engineer </div></div>
-      <div class="resume-contact">
-        <div><a href="mailto:rebiyaismail86@gmail.com">rebiyaismail86@gmail.com</a></div>
-        <div>+92 312 045 2699</div>
-        <div><a href="https://github.com/rebiyamalik" target="_blank">github.com/rebiyamalik</a></div>
-        <div><a href="https://www.linkedin.com/in/rebiya-ismail-b3b5252ba/" target="_blank">linkedin.com/in/rebiya-ismail</a></div>
-      </div>
-    </div>
-    <div class="resume-section">
-      <div class="resume-section-title">Summary</div>
-      <p class="resume-summary">Versatile professional with experience in full-stack development, digital marketing, UI/UX design, automation, graphic design, and data analysis. Skilled in building responsive websites, developing dashboards and reports, managing client projects, SEO, API integration, and visual branding. Strong analytical thinking, communication, and problem-solving abilities.</p>
-    </div>
-    <div class="resume-section">
-      <div class="resume-section-title">Experience</div>
-      <div class="exp-block">
-        <div class="exp-top"><span class="exp-role">President — ZGDC CASPAM Chapter</span></div>
-        <div class="exp-org">Zakariyan Google Developer Club · Bahauddin Zakariya University (BZU), Multan</div>
-        <ul class="exp-bullets">
-          <li>Lead the ZGDC CASPAM Chapter, a student-led developer community that encourages technology learning, collaboration, and practical skill development at BZU Multan.</li>
-          <li>Support workshops, technical sessions, peer learning, and student-led projects that help members explore developer technologies and turn ideas into practical solutions.</li>
-          <li><a href="https://zgdccaspamchapter.vercel.app/" target="_blank" rel="noopener">Visit chapter website</a> · <a href="https://github.com/rebiyamalik/ZGDC-CASPAM-Chapter" target="_blank" rel="noopener">View chapter repository</a></li>
-        </ul>
-      </div>
-      <div class="exp-block">
-        <div class="exp-top"><span class="exp-role">Freelance Full-Stack Developer</span><span class="exp-period">2025 – Present</span></div>
-        <div class="exp-org">Independent · Remote</div>
-        <ul class="exp-bullets">
-          <li>Built responsive websites, landing pages, and automated backend workflows using Python and modern web technologies.</li>
-        </ul>
-      </div>
-      <div class="exp-block">
-        <div class="exp-top"><span class="exp-role">Freelance Data Analyst</span><span class="exp-period">2023 – 2024</span></div>
-        <div class="exp-org">Independent · Remote</div>
-        <ul class="exp-bullets">
-          <li>Created interactive dashboards, Excel worksheets, and revenue reports for data analysis and business insights.</li>
-        </ul>
-      </div>
-      <div class="exp-block">
-        <div class="exp-top"><span class="exp-role">Graphic Designer & Editor</span><span class="exp-period">2024 – 2026</span></div>
-        <div class="exp-org">Independent</div>
-        <ul class="exp-bullets">
-          <li>Designed resumes, logos, posters, and professional presentations to improve client branding and engagement.</li>
-        </ul>
-      </div>
-      <div class="exp-block">
-        <div class="exp-top"><span class="exp-role">Product Reseller</span><span class="exp-period">2021 – 2023</span></div>
-        <div class="exp-org">Oriflame</div>
-        <ul class="exp-bullets">
-          <li>Managed customer relationships, product promotions, and social media marketing campaigns.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="resume-section">
-      <div class="resume-section-title">Projects</div>
-      <div class="exp-block">
-        <div class="exp-top"><span class="exp-role">Math Chatbot Application</span><span class="exp-period">Python</span></div>
-        <ul class="exp-bullets">
-          <li>Developed an interactive chatbot capable of handling logical calculations and implemented structured workflows and prompt-based interaction systems.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="resume-section">
-      <div class="resume-section-title">Education</div>
-      <div class="edu-grid">
-        <div class="edu-card"><div class="edu-degree">Bahauddin Zakariya University</div><div class="edu-inst">CASPAM · Multan</div><div class="edu-detail">2023–2026</div></div>
-        <div class="edu-card"><div class="edu-degree">Pre-Engineering</div><div class="edu-inst">KIPS College, Multan</div><div class="edu-detail">Grade A</div></div>
-        <div class="edu-card"><div class="edu-degree">Matric (Science)</div><div class="edu-inst">GGHS Ayyazabad Maral</div><div class="edu-detail">Grade A+</div></div>
-      </div>
-    </div>
-    <div class="resume-section" style="margin-bottom:0">
-      <div class="resume-section-title">Technical Skills</div>
-      <div class="skill-cats">
-        <div class="skill-cat"><div class="skill-cat-title">Core Development</div><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">PHP</span><span class="skill-tag">JavaScript</span><span class="skill-tag">HTML &amp; CSS</span><span class="skill-tag">SQL</span><span class="skill-tag">Object-Oriented Programming</span><span class="skill-tag">React</span><span class="skill-tag">TypeScript</span><span class="skill-tag">Tailwind CSS</span><span class="skill-tag">Tkinter</span></div></div>
-        <div class="skill-cat"><div class="skill-cat-title">AI &amp; Generative AI</div><div class="skill-tags"><span class="skill-tag">Agentic AI Systems</span><span class="skill-tag">AI Agents &amp; Automation</span><span class="skill-tag">LangChain</span><span class="skill-tag">LangGraph</span><span class="skill-tag">AutoGen</span><span class="skill-tag">RAG Systems</span><span class="skill-tag">Ollama</span><span class="skill-tag">Llama 3.1</span><span class="skill-tag">Google AI Studio</span><span class="skill-tag">Prompt Engineering</span></div></div>
-        <div class="skill-cat"><div class="skill-cat-title">Machine Learning &amp; Data Science</div><div class="skill-tags"><span class="skill-tag">Decision Trees</span><span class="skill-tag">Pandas</span><span class="skill-tag">Chroma Vector Store</span><span class="skill-tag">Google Colab</span></div></div>
-        <div class="skill-cat"><div class="skill-cat-title">Data Analytics</div><div class="skill-tags"><span class="skill-tag">Excel</span><span class="skill-tag">Data Visualization</span><span class="skill-tag">Plotly Dash</span><span class="skill-tag">Data Interpretation</span><span class="skill-tag">Power BI</span></div></div>
-        <div class="skill-cat"><div class="skill-cat-title">Mathematics &amp; Analytical Skills</div><div class="skill-tags"><span class="skill-tag">Calculus</span><span class="skill-tag">Statistics</span><span class="skill-tag">Algebra</span><span class="skill-tag">Mathematical Modeling</span><span class="skill-tag">Logical Thinking</span></div></div>
-        <div class="skill-cat"><div class="skill-cat-title">Tools, Platforms &amp; Design</div><div class="skill-tags"><span class="skill-tag">Git &amp; GitHub</span><span class="skill-tag">Visual Studio Code</span><span class="skill-tag">Streamlit</span><span class="skill-tag">n8n</span><span class="skill-tag">Zapier</span><span class="skill-tag">Framer</span><span class="skill-tag">API Integration</span><span class="skill-tag">Figma</span><span class="skill-tag">Canva</span></div></div>
-      </div>
-    </div>
   </div>
 </div>
 
