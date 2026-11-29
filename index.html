@@ -212,6 +212,15 @@ nav{
 .tool-label{font-size:.56rem;font-weight:700;color:var(--slate3);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:color .3s;font-family:var(--mono)}
 .tool-badge:hover .tool-label{color:var(--blue)}
 
+/* ARTIFACTS & ACHIEVEMENTS */
+.content-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.content-card{background:var(--card);border:1px solid rgba(37,99,235,0.1);border-radius:18px;padding:25px;position:relative;overflow:hidden;box-shadow:0 2px 16px rgba(15,23,42,0.06);transition:transform .3s,border-color .3s,box-shadow .3s}
+.content-card:hover{transform:translateY(-4px);border-color:rgba(37,99,235,.28);box-shadow:0 12px 32px rgba(37,99,235,.1)}
+.content-card h3{font-family:'Outfit',sans-serif;font-size:1rem;line-height:1.35;color:var(--dark);margin:0 0 9px}
+.content-card p{font-size:.84rem;color:var(--slate2);line-height:1.65}
+.achievement-year{display:inline-block;font-family:var(--mono);font-size:.68rem;font-weight:700;color:var(--blue);background:var(--blue-pale);border:1px solid rgba(37,99,235,.16);border-radius:7px;padding:5px 9px;margin-bottom:12px}
+@media(max-width:900px){.content-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.content-card-grid{grid-template-columns:1fr}}
 /* GITHUB BOX */
 .gh-box{display:flex;align-items:center;gap:28px;background:var(--card);border:1px solid rgba(37,99,235,0.12);border-radius:18px;padding:32px 36px;position:relative;overflow:hidden;transition:all .3s;box-shadow:0 2px 16px rgba(37,99,235,.07)}
 .gh-box:hover{border-color:rgba(37,99,235,0.28);box-shadow:0 8px 32px rgba(37,99,235,.13);transform:translateY(-3px)}
@@ -398,6 +407,8 @@ footer{text-align:center;padding:22px;font-size:.72rem;color:var(--slate4);lette
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Work</a></li>
     <li><a href="#stack">Stack</a></li>
+    <li><a href="#artifacts">Artifacts</a></li>
+    <li><a href="#achievements">Achievements</a></li>
     <li><a href="#resume">Resume</a></li>
     <li><a href="https://github.com/rebiyamalik" target="_blank" rel="noopener" class="nav-pill">⌥GitHub ↗</a></li>
     <li><a href="https://www.linkedin.com/in/rebiya-ismail-b3b5252ba/" target="_blank" rel="noopener" class="nav-pill">LinkedIn ↗</a></li>
@@ -537,6 +548,91 @@ footer{text-align:center;padding:22px;font-size:.72rem;color:var(--slate4);lette
       <p>All projects, experiments, and open-source work — from automation scripts to full web platforms. The complete engineering picture.</p>
       <a href="https://github.com/rebiyamalik" target="_blank" rel="noopener" class="gh-link">View GitHub Profile ↗</a>
     </div>
+  </div>
+</div>
+
+<div class="wrap reveal" id="artifacts">
+  <div class="slabel">Artifacts</div>
+  <h2 class="shead">Digital work &amp; artifacts.</h2>
+  <div class="content-card-grid">
+    <article class="content-card">
+      <div class="picon">🌐</div>
+      <h3>ZGDC CASPAM Chapter Website</h3>
+      <p>A student technology community platform for sharing chapter activities, event information, and student engagement at BZU Multan.</p>
+      <a href="https://zgdccaspamchapter.vercel.app/" target="_blank" rel="noopener" class="plive">View Website ↗</a>
+    </article>
+    <article class="content-card">
+      <div class="picon">🎤</div>
+      <h3>CODE MEET 2025 Event Platform</h3>
+      <p>Event website built to support the CODE MEET 2025 experience, bringing event information and digital access together.</p>
+      <a href="https://code-meet-2025.vercel.app/" target="_blank" rel="noopener" class="plive">View Website ↗</a>
+    </article>
+    <article class="content-card">
+      <div class="picon">📦</div>
+      <h3>Smart Inventory &amp; Sales Analyst</h3>
+      <p>Browser-based analytics tool for CSV and Excel data, revenue and profit metrics, stock alerts, charts, and downloadable reports.</p>
+      <a href="https://github.com/rebiyamalik/smart-inventory-vercel" target="_blank" rel="noopener" class="plive">View Repository ↗</a>
+    </article>
+    <article class="content-card">
+      <div class="picon">📈</div>
+      <h3>PSX Banking Risk Research</h3>
+      <p>Quantitative finance research prototype exploring monthly stock-return and volatility forecasting for Pakistan Stock Exchange banks.</p>
+      <a href="https://github.com/rebiyamalik/PSX-Banking-GNN-Project." target="_blank" rel="noopener" class="plive">View Repository ↗</a>
+    </article>
+  </div>
+</div>
+
+<div class="wrap reveal" id="achievements">
+  <div class="slabel">Achievements &amp; Leadership</div>
+  <h2 class="shead">Leadership, service &amp; recognition.</h2>
+  <div class="content-card-grid">
+    <article class="content-card">
+      <div class="achievement-year">2026–2027</div>
+      <h3>President — ZGDC CASPAM Chapter</h3>
+      <p>Leading the Zakariyan Google Developer Club's CASPAM Chapter at Bahauddin Zakariya University, Multan, and supporting student learning, collaboration, and technology initiatives.</p>
+      <a href="https://zgdccaspamchapter.vercel.app/" target="_blank" rel="noopener" class="plive">Chapter Website ↗</a>
+    </article>
+    <article class="content-card">
+      <div class="achievement-year">2026–2027 &amp; 2025–2026</div>
+      <h3>Graphic Designer — ZDS &amp; ZBDS</h3>
+      <p>Served as Graphic Designer for the Zakariyan Debating Society and Zakariyan Blood Donating Society across the 2025–2026 and 2026–2027 terms.</p>
+    </article>
+    <article class="content-card">
+      <div class="achievement-year">2026</div>
+      <h3>Internship — Bank Alfalah Corporate Branch</h3>
+      <p>Completed an internship at Bank Alfalah's Corporate Branch in 2026.</p>
+    </article>
+    <article class="content-card">
+      <div class="achievement-year">2026</div>
+      <h3>AI Baithak — Session 2</h3>
+      <p>Contributed to AI Baithak Session 2, supporting student engagement and technology-focused activities.</p>
+    </article>
+    <article class="content-card">
+      <div class="achievement-year">2025–2026</div>
+      <h3>General Secretary — Zakariyan Debating Society</h3>
+      <p>Served as General Secretary, contributing to society coordination, communication, and student activities.</p>
+    </article>
+    <article class="content-card">
+      <div class="achievement-year">2025</div>
+      <h3>Lead — CODE MEET 2025</h3>
+      <p>Led CODE MEET 2025, helping coordinate the event and its activities for the university technology community.</p>
+      <a href="https://code-meet-2025.vercel.app/" target="_blank" rel="noopener" class="plive">Event Website ↗</a>
+    </article>
+    <article class="content-card">
+      <div class="achievement-year">2025</div>
+      <h3>Speaker — CODE MEET 2025</h3>
+      <p>Spoke at CODE MEET 2025, sharing ideas and engaging with the student technology community.</p>
+    </article>
+    <article class="content-card">
+      <div class="achievement-year">Year not specified</div>
+      <h3>Host — Andaz-e-Bayan Aur</h3>
+      <p>Hosted the Andaz-e-Bayan Aur event.</p>
+    </article>
+    <article class="content-card">
+      <div class="achievement-year">2024–2025</div>
+      <h3>Executive Member — ZDS &amp; ZBDS</h3>
+      <p>Served as an Executive Member of the Zakariyan Debating Society and Zakariyan Blood Donating Society.</p>
+    </article>
   </div>
 </div>
 
