@@ -160,6 +160,31 @@ nav{
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .bc{background:var(--card);border:1px solid rgba(37,99,235,0.1);border-radius:20px;padding:32px 28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s;box-shadow:0 2px 16px rgba(15,23,42,0.06)}
 .bc:hover{border-color:rgba(37,99,235,0.28);transform:translateY(-5px);box-shadow:0 16px 48px rgba(37,99,235,.12)}
+/* Glassmorphism for project cards — keeps the existing blue/slate palette */
+.bc{
+  background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(219,234,254,.32));
+  border:1px solid rgba(37,99,235,.18);
+  backdrop-filter:blur(18px) saturate(145%);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+  box-shadow:0 8px 28px rgba(15,23,42,.07),inset 0 1px 0 rgba(255,255,255,.72);
+}
+.bc:hover{
+  background:rgba(255,255,255,.72);
+  border-color:rgba(37,99,235,.32);
+  box-shadow:0 18px 48px rgba(37,99,235,.16),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.bc::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.28),transparent 42%,rgba(37,99,235,.035));
+}
+.bc>*{position:relative;z-index:1}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .bc{background:rgba(255,255,255,.94)}
+}
 .bc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,var(--blue),transparent);opacity:0;transition:opacity .35s}
 .bc:hover::before{opacity:1}
 .bc1{grid-column:1/13;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:40px 44px}
@@ -465,7 +490,7 @@ nav{min-height:72px;gap:24px}
   <a href="#hero" class="nav-logo">RI</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
-    <li><a href="#projects">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#stack">Stack</a></li>
     <li><a href="ml-coverage.html">ML Coverage</a></li>
     <li><a href="#artifacts">Artifacts</a></li>
@@ -486,7 +511,7 @@ nav{min-height:72px;gap:24px}
   <p class="hero-formula">Computational Mathematics → AI Architecture → Clean Web Systems</p>
   <p class="hero-sub"><strong>I am a Full-Stack Developer, Data Analyst, and Financial Analyst</strong> with a strong foundation in mathematics, financial analysis, and technology. I build digital solutions, analyze complex datasets, and transform data into meaningful business insights.</p>
   <div class="cta-row">
-    <a href="#projects" class="btn1"><strong>View Work</strong></a>
+    <a href="#projects" class="btn1"><strong>View Projects</strong></a>
   </div>
 </section>
 
@@ -518,8 +543,8 @@ nav{min-height:72px;gap:24px}
 </div>
 
 <div class="wrap reveal" id="projects">
-  <div class="slabel">Featured Work</div>
-  <h2 class="shead">Things I've built<br>that actually ship.</h2>
+  <div class="slabel">Featured Projects</div>
+  <h2 class="shead">Projects I've built<br>that actually ship.</h2>
   <div class="bento">
     <div class="bc bc1">
       <div>
