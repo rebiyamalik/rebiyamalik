@@ -450,6 +450,67 @@ nav{min-height:72px;gap:24px}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* Final project layout alignment overrides */
+#projects .bento{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:20px;
+}
+#projects .bento > .bc{
+  grid-column:auto;
+  grid-row:auto;
+  width:100%;
+  min-width:0;
+  height:100%;
+  min-height:100%;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+}
+#projects .bento > .bc1{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:40px;
+  padding:40px 44px;
+}
+#projects .bento > .bc:not(.bc1) .plive{
+  margin-top:auto;
+  align-self:flex-start;
+}
+#projects .bento > .bc:not(.bc1) .ptags{
+  margin-bottom:20px;
+}
+#projects .bento > .bc .pdesc{
+  width:100%;
+  overflow-wrap:anywhere;
+}
+@media(max-width:768px){
+  #projects .bento{grid-template-columns:minmax(0,1fr);gap:16px}
+  #projects .bento > .bc,
+  #projects .bento > .bc1{
+    grid-column:1 / -1;
+    width:100%;
+    min-height:0;
+  }
+  #projects .bento > .bc1{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:20px;
+    padding:28px 22px;
+  }
+}
+@media(max-width:480px){
+  #projects .bento > .bc{padding:26px 20px}
+  #projects .bento > .bc1{padding:26px 20px}
+  #projects .bento > .bc .ptitle{overflow-wrap:anywhere}
+}
 </style>
 </head>
 <!-- Google tag (gtag.js) -->
