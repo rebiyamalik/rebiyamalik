@@ -659,7 +659,9 @@ body .ri-orbit:not(.ri-globe){mask-image:linear-gradient(90deg,black 5%,#0003 48
 </style><style>
 #achievements .content-card{transition:transform .25s ease,box-shadow .25s ease;overflow:hidden}
 #achievements .content-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(37,99,235,.12)}
-.achievement-visual{display:block;position:relative;overflow:hidden;border-radius:12px;margin:0 0 16px;aspect-ratio:16/9;background:var(--blue-pale)}
+.achievement-visual{display:block;position:relative;overflow:hidden;border-radius:12px;margin:0 0 16px;aspect-ratio:16/9;background:var(--blue-pale);width:100%;flex:none}
+.achievement-visual--photo img{object-position:center}
+.achievement-visual:focus-visible{outline:2px solid var(--blue-mid);outline-offset:3px}
 .achievement-visual img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .45s ease}
 .achievement-visual:hover img{transform:scale(1.045)}
 .achievement-visual span{position:absolute;bottom:8px;right:8px;background:#172554;color:white;padding:6px 10px;border-radius:20px;font-size:.72rem}
@@ -1032,21 +1034,25 @@ root.querySelector('#ri-chat').onclick=()=>document.getElementById('omni-toggle'
     </article>
     <article class="content-card">
       <div class="achievement-year">2026–2027 &amp; 2025–2026</div>
+      <a class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-desk-with-a-keyboard-pencils-and-various-color-samples-8dgFq8Vbelo" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Andy Brown on Unsplash (not a photograph of this achievement)"><img src="https://images.unsplash.com/photo-1716471330463-f475b00f0506?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Graphic designer’s desk with color swatches, pencils and a keyboard; not a photo of the actual achievement" loading="lazy" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Graphic Designer — ZDS &amp; ZBDS</h3>
       <p>Served as Graphic Designer for the Zakariyan Debating Society and Zakariyan Blood Donating Society across the 2025–2026 and 2026–2027 terms.</p>
     </article>
     <article class="content-card">
       <div class="achievement-year">2026</div>
+      <a class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/looking-up-at-the-side-of-a-tall-building-g6yEpOJ7M7k" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Markus Spiske on Unsplash (not a photograph of this achievement)"><img src="https://images.unsplash.com/photo-1636885871145-6682ab924845?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Modern banking and finance district office building; not a photo of the actual achievement" loading="lazy" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Internship — Bank Alfalah Corporate Branch</h3>
       <p>Completed an internship at Bank Alfalah's Corporate Branch in 2026.</p>
     </article>
     <article class="content-card">
       <div class="achievement-year">2026</div>
+      <a class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/six-colleagues-collaborating-around-a-conference-table-with-laptops-RdEFWm0N84o" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Ngital on Unsplash (not a photograph of this achievement)"><img src="https://images.unsplash.com/photo-1781246212288-7fa538344718?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Technology team collaborating with laptops at a workshop table; not a photo of the actual achievement" loading="lazy" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>AI Baithak — Session 2</h3>
       <p>Contributed to AI Baithak Session 2, supporting student engagement and technology-focused activities.</p>
     </article>
     <article class="content-card">
       <div class="achievement-year">2025–2026</div>
+      <a class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-group-of-people-sitting-around-a-conference-table-TcvZEb8cSJI" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Musemind UX Agency on Unsplash (not a photograph of this achievement)"><img src="https://images.unsplash.com/photo-1716703435453-a7733d600d68?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Team discussing plans around a meeting table; not a photo of the actual achievement" loading="lazy" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>General Secretary — Zakariyan Debating Society</h3>
       <p>Served as General Secretary, contributing to society coordination, communication, and student activities.</p>
     </article>
@@ -1065,11 +1071,13 @@ root.querySelector('#ri-chat').onclick=()=>document.getElementById('omni-toggle'
     </article>
     <article class="content-card">
       <div class="achievement-year">Year not specified</div>
+      <a class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-modern-podium-with-a-microphone-on-a-stage-bWRX_obQAl8" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Wesley Tingey on Unsplash (not a photograph of this achievement)"><img src="https://images.unsplash.com/photo-1764874299006-bf4266427ec9?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Stage podium and microphone ready for a public-speaking event; not a photo of the actual achievement" loading="lazy" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Host — Andaz-e-Bayan Aur</h3>
       <p>Hosted the Andaz-e-Bayan Aur event.</p>
     </article>
     <article class="content-card">
       <div class="achievement-year">2024–2025</div>
+      <a class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/people-with-hands-gathered-in-the-middle-ABVE1cyT7hk" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Camylla Battani on Unsplash (not a photograph of this achievement)"><img src="https://images.unsplash.com/photo-1542323228-002ac256e7b8?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: People joining hands to represent teamwork and community service; not a photo of the actual achievement" loading="lazy" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Executive Member — ZDS &amp; ZBDS</h3>
       <p>Served as an Executive Member of the Zakariyan Debating Society and Zakariyan Blood Donating Society.</p>
     </article>
