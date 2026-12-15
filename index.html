@@ -675,7 +675,6 @@ body .ri-orbit:not(.ri-globe){mask-image:linear-gradient(90deg,black 5%,#0003 48
 #projects .ri-photo span{position:absolute;bottom:12px;left:12px;background:rgba(15,23,42,.82);color:white;padding:7px 11px;border-radius:8px;font-size:.72rem;z-index:2}
 @media(prefers-reduced-motion:reduce){#projects .ri-photo img{transition:none;transform:none}}
 </style><link rel="stylesheet" href="portfolio-theme-blue.css">
-</head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDM5T4QH1P"></script>
 <script>
@@ -685,16 +684,37 @@ body .ri-orbit:not(.ri-globe){mask-image:linear-gradient(90deg,black 5%,#0003 48
 
   gtag('config', 'G-XDM5T4QH1P');
 </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YOUR-TRACKING-ID"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-XDM5T4QH1P');
-  </script>
-  
-  
+<meta name="description" content="Rebiya Ismail’s portfolio of full-stack development, machine learning, financial analysis and student leadership at BZU Multan.">
+<style>
+#ri-replay{border:0;background:transparent;color:var(--blue);padding:12px 14px;font:700 .94rem Nunito,sans-serif;cursor:pointer}
+#ri-replay:hover{text-decoration:underline}
+#hero .cta-row{align-items:center;gap:8px;flex-wrap:wrap}
+#achievements{scroll-margin-top:90px}
+#achievements .shead{margin-bottom:22px}
+#achievements .content-card[hidden]{display:none}
+.achievement-visual.achievement-visual--photo img{object-position:center}
+#achievements .achievement-year{line-height:1.5;min-height:1.6em}
+#achievements .content-card{padding:19px}
+#achievements .content-card h3{font-size:1.12rem}
+#achievements .content-card p{font-size:.94rem}
+#achievements .achievement-visual{order:-1;flex:none}
+.ri-categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.ri-categories button{padding:10px 16px;min-height:44px;border:1px solid var(--bh);color:var(--dark);background:var(--card);border-radius:24px;font:700 .9rem Nunito,sans-serif;cursor:pointer}
+.ri-categories button[aria-pressed=true]{background:#2054d3;color:white}
+#achievements .content-card:not([hidden]){animation:riAppear .34s ease-out}
+@keyframes riAppear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ri-photo[data-missing] img,.achievement-visual[data-missing] img{display:none}
+.ri-photo[data-missing],.achievement-visual[data-missing]{background:linear-gradient(125deg,#113273,#326ee4);display:grid;place-items:center}
+.ri-photo[data-missing] span,.achievement-visual[data-missing] span{position:static;background:none;text-align:center;font:600 1rem Outfit,sans-serif}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#omni-widget{max-height:min(520px,calc(100dvh - 115px))}
+#omni-widget:not(.open){visibility:hidden}
+.msg{overflow-wrap:anywhere}
+@media(max-width:600px){#hero .cta-row{flex-direction:row}#hero .cta-row a{width:auto}#hero .cta-row>*{flex:1 1 auto}#ri-replay{padding:10px 5px}.ri-categories button{padding:9px 12px;font-size:.8rem}#achievements{scroll-margin-top:106px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.hero-name,.hero-tag,.hero-sub,.hero-formula,.cta-row{opacity:1!important;transform:none!important}}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}#ri-replay,.ri-categories{display:none}</style></noscript>
+</head>
 <body>
 <style>
 #ri-intro{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;overflow:hidden;background:var(--bg);cursor:auto;transition:opacity .35s}
@@ -715,7 +735,7 @@ html:has(#ri-intro[open]){overflow:hidden}
 </style>
 <template id="ri-opening-template">
 <dialog id="ri-intro" aria-label="Portfolio introduction">
-  <video muted playsinline aria-label="Rebiya turns her laptop to reveal the portfolio"></video>
+  <video muted playsinline aria-label="Rebiya holds her laptop as the screen swivels to reveal the portfolio"></video>
   <button type="button">Skip intro →</button>
 </dialog>
 </template>
@@ -723,6 +743,7 @@ html:has(#ri-intro[open]){overflow:hidden}
 (() => {
   const template = document.getElementById('ri-opening-template');
   function playOpening() {
+    if(document.getElementById('ri-intro'))return;
     const intro = template.content.firstElementChild.cloneNode(true);
     document.body.appendChild(intro);
     const video = intro.querySelector('video');
@@ -750,10 +771,16 @@ html:has(#ri-intro[open]){overflow:hidden}
     };
     intro.showModal();
     video.muted = true;
-    video.src = 'ri-flip.mp4';
+    video.src = 'ri-flip.mp4?v=grip2';
     video.play().catch(finish);
   }
-  playOpening();
+  const key='ri-intro-seen';
+  const navigation=performance.getEntriesByType('navigation')[0]?.type;
+  let seen=navigation==='reload'||navigation==='back_forward';
+  try{seen=seen||sessionStorage.getItem(key)==='1';sessionStorage.setItem(key,'1')}catch{}
+  if(!seen&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)playOpening();
+  document.addEventListener('DOMContentLoaded',()=>document.getElementById('ri-replay')?.addEventListener('click',playOpening),{once:true});
+  window.addEventListener('pagehide',()=>{const d=document.getElementById('ri-intro');if(d){d.querySelector('video').pause();d.close();d.remove()}});
 })();
 </script>
 
@@ -812,6 +839,7 @@ document.querySelectorAll('.ri-orbit div').forEach((shape, index) => {
   <p class="hero-sub">I build web applications and use mathematics to answer business questions, from identifying slow-moving stock to estimating the cost of shipment delays.</p>
   <div class="cta-row">
     <a href="#projects" class="btn1"><strong>View Projects</strong></a>
+    <button type="button" id="ri-replay">▶ Replay intro</button>
   </div>
   <div class="ri-portrait">
     <svg class="ri-band" viewBox="0 0 800 520" aria-hidden="true">
@@ -911,7 +939,7 @@ reduced.addEventListener?.('change',idle);idle();
 <div class="ri-controls"><span aria-live="polite" id="ri-count">01 / 17</span><button type="button" aria-label="Previous project">←</button><button type="button" aria-label="Next project">→</button></div></div>
 <div class="ri-stage" tabindex="0" aria-label="Project slides. Use the left and right arrow keys.">
 <article class="ri-slide" data-group="Analytics" ><div class="ri-picture" style="--wash:#dceaff"><div class="ri-photo"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Related photograph for DeadStock Detective" loading="eager" decoding="async"><span>Related photography · Unsplash</span></div></div><div class="ri-story"><div class="ri-meta">Analytics <span>Live</span></div><h3>DeadStock Detective</h3><p>Which products are tying up cash? This dashboard flags slow-moving stock, shows how much money is at risk in PKR and lets retailers compare ways to recover it.</p><div class="ri-tech">Inventory · Next.js · Python</div><div class="ri-links"><a href="https://deadstock-detective-liart.vercel.app" target="_blank" rel="noopener">Open project <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a><a href="https://github.com/rebiyamalik/Deadstock-Detective" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a></div></div></article>
-<article class="ri-slide" data-group="AI & ML" hidden><div class="ri-picture" style="--wash:#e9e6ff"><div class="ri-photo"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Related photograph for ML Lab" loading="lazy" decoding="async"><span>Related photography · Unsplash</span></div></div><div class="ri-story"><div class="ri-meta">AI & ML <span>Live</span></div><h3>ML Lab</h3><p>A hands-on course for MATH 461. Pull a cord to collect a key, then open one of 28 doors to explore an algorithm, its mathematics and its applications.</p><div class="ri-tech">Machine learning · JavaScript</div><div class="ri-links"><a href="https://machienelearning-project.vercel.app/#home" target="_blank" rel="noopener">Open project <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a><a href="https://github.com/rebiyamalik/ML-Lab-learning" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a></div></div></article>
+<article class="ri-slide" data-group="AI & ML" hidden><div class="ri-picture" style="--wash:#e9e6ff"><div class="ri-photo"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Related photograph for ML Lab" loading="lazy" decoding="async"><span>Related photography · Unsplash</span></div></div><div class="ri-story"><div class="ri-meta">AI & ML <span>Live</span></div><h3>ML Lab</h3><p>A hands-on course for MATH 461. Pull a cord to collect a key, then open a lesson door to explore an algorithm, its mathematics and its applications.</p><div class="ri-tech">Machine learning · JavaScript</div><div class="ri-links"><a href="https://machienelearning-project.vercel.app/#home" target="_blank" rel="noopener">Open project <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a><a href="https://github.com/rebiyamalik/ML-Lab-learning" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a></div></div></article>
 <article class="ri-slide" data-group="AI & ML" hidden><div class="ri-picture" style="--wash:#fce7ed"><div class="ri-photo"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Related photograph for ReStyle AI" loading="lazy" decoding="async"><span>Related photography · Unsplash</span></div></div><div class="ri-story"><div class="ri-meta">AI & ML <span>In development</span></div><h3>ReStyle AI</h3><p>A thrift storefront with a virtual fitting room. Shoppers can preview selected looks on built-in models. Personal photo try-on is still in development.</p><div class="ri-tech">React · Vite · Computer vision</div><div class="ri-links"><a href="https://restyle-ai-gamma.vercel.app" target="_blank" rel="noopener">Open project <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a><a href="https://github.com/rebiyamalik/ReStyle-AI" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a></div></div></article>
 <article class="ri-slide" data-group="Analytics" hidden><div class="ri-picture" style="--wash:#e2edff"><a href="previews/export-risk.webp" target="_blank" rel="noopener"><img src="previews/export-risk.webp" loading="lazy" alt="Fruit Export Simulator preview"></a></div><div class="ri-story"><div class="ri-meta">Analytics <span>Completed</span></div><h3>Fruit Export Simulator</h3><p>Compare shipment risks for 20 types of fruit. Change the route, temperature or selling price and see how spoilage affects a Pakistani exporter’s potential profit.</p><div class="ri-tech">Streamlit · Monte Carlo</div><div class="ri-links"><a href="https://mango-export-loss-simulator-2s7uz3btsedotbuufxmn8a.streamlit.app" target="_blank" rel="noopener">Open project <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a><a href="https://github.com/rebiyamalik/mango-export-loss-simulator" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a></div></div></article>
 <article class="ri-slide" data-group="AI & ML" hidden><div class="ri-picture" style="--wash:#d6f5f1"><div class="ri-photo"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Related photograph for Air Drawing Studio" loading="lazy" decoding="async"><span>Related photography · Unsplash</span></div></div><div class="ri-story"><div class="ri-meta">AI & ML <span>Completed</span></div><h3>Air Drawing Studio</h3><p>Draw in the air with a fingertip and a webcam. Hand landmarks guide the brush, and a clean paper view lets you save the finished drawing as a PNG.</p><div class="ri-tech">Python · MediaPipe · OpenCV</div><div class="ri-links"><a href="https://github.com/rebiyamalik/-Air-Drawing-with-Hand-Gestures" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a></div></div></article>
@@ -949,7 +977,7 @@ keys.forEach((b,i)=>b.onclick=()=>{let next=order.indexOf(i);display(next,next-p
 root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();let d=e.key==='ArrowRight'?1:-1;display(pos+d,d)}});
 stage.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
 stage.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=start.clientX-t.clientX,dy=start.clientY-t.clientY;start=null;if(Math.abs(dx)>Math.max(48,Math.abs(dy)*1.6))display(pos+Math.sign(dx),Math.sign(dx))},{passive:true});
-root.querySelector('#ri-chat').onclick=()=>document.getElementById('omni-toggle').click();
+root.querySelector('#ri-chat').onclick=()=>setChat(true);
 })();
 </script>
 
@@ -1024,58 +1052,59 @@ root.querySelector('#ri-chat').onclick=()=>document.getElementById('omni-toggle'
 <div class="wrap reveal" id="achievements">
   <div class="slabel">Achievements &amp; Leadership</div>
   <h2 class="shead">Leadership, service &amp; recognition.</h2>
+  <div class="ri-categories" role="group" aria-label="Filter achievements"><button type="button" aria-pressed="true" data-topic="All">All</button><button type="button" aria-pressed="false" data-topic="Leadership">Leadership</button><button type="button" aria-pressed="false" data-topic="Events">Events</button><button type="button" aria-pressed="false" data-topic="Design">Design</button><button type="button" aria-pressed="false" data-topic="Internship">Internship</button></div>
   <div class="content-card-grid">
-    <article class="content-card">
+    <article class="content-card" data-topic="Leadership">
       <div class="achievement-year">2026–2027</div>
       <a class="achievement-visual" href="previews/zgdc.webp" target="_blank" rel="noopener"><img src="previews/zgdc.webp" alt="Actual chapter website screenshot" loading="lazy" decoding="async"><span>Website preview ↗</span></a>
       <h3>President — ZGDC CASPAM Chapter</h3>
       <p>Leading the Zakariyan Google Developer Club's CASPAM Chapter at Bahauddin Zakariya University, Multan, and supporting student learning, collaboration, and technology initiatives.</p>
       <a href="https://zgdccaspamchapter.vercel.app/" target="_blank" rel="noopener" class="plive">Chapter Website ↗</a>
     </article>
-    <article class="content-card">
+    <article class="content-card" data-topic="Design">
       <div class="achievement-year">2026–2027 &amp; 2025–2026</div>
       <a class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-desk-with-a-keyboard-pencils-and-various-color-samples-8dgFq8Vbelo" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Andy Brown on Unsplash (not a photograph of this achievement)"><img src="https://images.unsplash.com/photo-1716471330463-f475b00f0506?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Graphic designer’s desk with color swatches, pencils and a keyboard; not a photo of the actual achievement" loading="lazy" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Graphic Designer — ZDS &amp; ZBDS</h3>
       <p>Served as Graphic Designer for the Zakariyan Debating Society and Zakariyan Blood Donating Society across the 2025–2026 and 2026–2027 terms.</p>
     </article>
-    <article class="content-card">
+    <article class="content-card" data-topic="Internship">
       <div class="achievement-year">2026</div>
       <a class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/looking-up-at-the-side-of-a-tall-building-g6yEpOJ7M7k" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Markus Spiske on Unsplash (not a photograph of this achievement)"><img src="https://images.unsplash.com/photo-1636885871145-6682ab924845?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Modern banking and finance district office building; not a photo of the actual achievement" loading="lazy" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Internship — Bank Alfalah Corporate Branch</h3>
       <p>Completed an internship at Bank Alfalah's Corporate Branch in 2026.</p>
     </article>
-    <article class="content-card">
+    <article class="content-card" data-topic="Events">
       <div class="achievement-year">2026</div>
-      <a class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/six-colleagues-collaborating-around-a-conference-table-with-laptops-RdEFWm0N84o" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Ngital on Unsplash (not a photograph of this achievement)"><img src="https://images.unsplash.com/photo-1781246212288-7fa538344718?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Technology team collaborating with laptops at a workshop table; not a photo of the actual achievement" loading="lazy" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a class="achievement-visual achievement-visual--photo" href="https://zgdccaspamchapter.vercel.app/" target="_blank" rel="noopener"><img src="https://zgdccaspamchapter.vercel.app/assets/session_photo-ZmQ7oXyP.jpg" loading="lazy" decoding="async" alt="AI Baithak workshop at CASPAM, from the chapter website"><span>AI Baithak · Chapter photo</span></a>
       <h3>AI Baithak — Session 2</h3>
       <p>Contributed to AI Baithak Session 2, supporting student engagement and technology-focused activities.</p>
     </article>
-    <article class="content-card">
+    <article class="content-card" data-topic="Leadership">
       <div class="achievement-year">2025–2026</div>
       <a class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-group-of-people-sitting-around-a-conference-table-TcvZEb8cSJI" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Musemind UX Agency on Unsplash (not a photograph of this achievement)"><img src="https://images.unsplash.com/photo-1716703435453-a7733d600d68?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Team discussing plans around a meeting table; not a photo of the actual achievement" loading="lazy" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>General Secretary — Zakariyan Debating Society</h3>
       <p>Served as General Secretary, contributing to society coordination, communication, and student activities.</p>
     </article>
-    <article class="content-card">
+    <article class="content-card" data-topic="Leadership">
       <div class="achievement-year">2025</div>
       <a class="achievement-visual" href="previews/code-meet.webp" target="_blank" rel="noopener"><img src="previews/code-meet.webp" alt="Actual CODE MEET event website screenshot" loading="lazy" decoding="async"><span>Website preview ↗</span></a>
       <h3>Lead — CODE MEET 2025</h3>
       <p>Led CODE MEET 2025, helping coordinate the event and its activities for the university technology community.</p>
       <a href="https://code-meet-2025.vercel.app/" target="_blank" rel="noopener" class="plive">Event Website ↗</a>
     </article>
-    <article class="content-card">
+    <article class="content-card" data-topic="Events">
       <div class="achievement-year">2025</div>
       <a class="achievement-visual" href="previews/code-meet.webp" target="_blank" rel="noopener"><img src="previews/code-meet.webp" alt="Actual CODE MEET event website screenshot; not a photograph of the speaker" loading="lazy" decoding="async"><span>Website preview ↗</span></a>
       <h3>Speaker — CODE MEET 2025</h3>
       <p>Spoke at CODE MEET 2025, sharing ideas and engaging with the student technology community.</p>
     </article>
-    <article class="content-card">
-      <div class="achievement-year">Year not specified</div>
+    <article class="content-card" data-topic="Events">
+      <div class="achievement-year">Campus event</div>
       <a class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-modern-podium-with-a-microphone-on-a-stage-bWRX_obQAl8" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Wesley Tingey on Unsplash (not a photograph of this achievement)"><img src="https://images.unsplash.com/photo-1764874299006-bf4266427ec9?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Stage podium and microphone ready for a public-speaking event; not a photo of the actual achievement" loading="lazy" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Host — Andaz-e-Bayan Aur</h3>
       <p>Hosted the Andaz-e-Bayan Aur event.</p>
     </article>
-    <article class="content-card">
+    <article class="content-card" data-topic="Leadership">
       <div class="achievement-year">2024–2025</div>
       <a class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/people-with-hands-gathered-in-the-middle-ABVE1cyT7hk" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Camylla Battani on Unsplash (not a photograph of this achievement)"><img src="https://images.unsplash.com/photo-1542323228-002ac256e7b8?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: People joining hands to represent teamwork and community service; not a photo of the actual achievement" loading="lazy" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Executive Member — ZDS &amp; ZBDS</h3>
@@ -1084,6 +1113,23 @@ root.querySelector('#ri-chat').onclick=()=>document.getElementById('omni-toggle'
   </div>
 </div>
 
+<script>
+(()=>{
+ const section=document.getElementById('achievements');
+ const buttons=section.querySelectorAll('.ri-categories button');
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  section.querySelectorAll('article').forEach(card=>card.hidden=btn.dataset.topic!=='All'&&btn.dataset.topic!==card.dataset.topic);
+ }));
+ document.querySelectorAll('.achievement-visual img,.ri-photo img').forEach(img=>{
+  function fallback(){
+   const box=img.parentElement;
+   box.dataset.missing='true';box.querySelector('span').textContent=box.closest('article').querySelector('h3').textContent;
+  }
+  img.addEventListener('error',fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback();
+ });
+})();
+</script>
 <div class="wrap reveal" id="contact">
   <div class="cbox">
     <span class="cemoji">✉️</span>
@@ -1101,21 +1147,21 @@ root.querySelector('#ri-chat').onclick=()=>document.getElementById('omni-toggle'
 
 <footer>© 2026 Rebiya Ismail · Full-Stack Developer · Data Analyst · Financial Analyst ✦</footer>
 
-<button id="omni-toggle" title="Chat with Omni-Agent">🤖</button>
+<button id="omni-toggle" aria-expanded="false" aria-controls="omni-widget" title="Chat with Omni-Agent">🤖</button>
 <div id="omni-widget">
   <div class="omni-header">
     <div class="omni-avatar">🤖</div>
-    <div class="omni-title"><h4>Omni-Agent</h4><p>Rebiya's AI Portfolio Assistant</p></div>
-    <button class="omni-close" id="omni-close">✕</button>
+    <div class="omni-title"><h4>Omni-Agent</h4><p>Rebiya’s portfolio guide</p></div>
+    <button class="omni-close" id="omni-close" aria-label="Close chat">✕</button>
   </div>
-  <div class="omni-msgs" id="omni-msgs">
-    <div class="msg msg-bot">Hi! I'm <strong>Omni-Agent</strong> — Rebiya's embedded AI assistant.<br><br>Ask me about her <strong>skills</strong>, <strong>projects</strong>, <strong>contact</strong>, or anything technical. I also understand <strong>Urdu / اردو</strong> 🧠<br><br><small style="color:var(--slate3);font-family:var(--mono);font-size:.7rem">💡 Try: "Tell me about Rebiya" · "What projects?" · "Tech stack?"</small></div>
+  <div class="omni-msgs" id="omni-msgs" role="log" aria-live="polite">
+    <div class="msg msg-bot">Hi! Ask me about Rebiya’s projects, skills, leadership or contact details. Try “ML Lab” or “DeadStock Detective”.</div>
   </div>
   <div class="omni-input-row">
-    <textarea class="omni-input" id="omni-input" placeholder="Ask anything..." rows="1"></textarea>
-    <button class="omni-send" id="omni-send">➤</button>
+    <textarea class="omni-input" id="omni-input" aria-label="Your question" maxlength="1200" placeholder="Ask anything..." rows="1"></textarea>
+    <button class="omni-send" id="omni-send" aria-label="Send message">➤</button>
   </div>
-  <div class="omni-footer"><span>Powered by Claude · rebiyamalik.vercel.app</span></div>
+  <div class="omni-footer"><span>Portfolio FAQ · Answers run in your browser</span></div>
 </div>
 
 <script>
@@ -1155,7 +1201,7 @@ root.querySelector('#ri-chat').onclick=()=>document.getElementById('omni-toggle'
       ctx.restore();
     });
     t++;
-    requestAnimationFrame(draw);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(draw);
   }
   window.addEventListener('resize',resize);
   resize();draw();
@@ -1217,53 +1263,38 @@ RINGS.forEach(ring=>{
 /* ══════════════════════════════════
    SCROLL REVEAL
 ══════════════════════════════════ */
-const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.08});
+const obs=window.IntersectionObserver?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}},{rootMargin:'80px'}):{observe:el=>el.classList.add('visible')};
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
 /* ══════════════════════════════════
    OMNI-AGENT WIDGET
 ══════════════════════════════════ */
-const OMNI_SYSTEM=`You are the 'Omni-Agent,' the core interactive AI assistant embedded directly into Rebiya Ismail's engineering portfolio at rebiyamalik.vercel.app.
-
-ABOUT REBIYA:
-- Full-Stack Developer, Data Analyst, and Financial Analyst with a strong foundation in mathematics, financial analysis, and technology
-- 3+ years building full-stack platforms, AI tooling, and automation systems
-- Projects: DeadStock Detective (Live), ML Lab (Live), ReStyle AI (In development), Fruit Export Simulator (Completed), Air Drawing Studio (Completed), Multan Food Analytics (Completed), Smart Inventory Analyst (Live), PSX Banking Research (In progress), MathBot (Live), Omni-Agent (Live), ZGDC–CASPAM (Live), CODE MEET 2025 (Live), Pastalicious (Live), Bank Management (Team project), CASPAM Website (Completed), Developer Portfolio (Completed), Web Calculator (Completed)
-- Strong analytical, math-driven approach to backend infrastructure and AI problem-solving
-- General Secretary at ZDS-CASPAM, Speaker/Lead at CODE MEET 2025
-- Skills: Python, PHP, JS, HTML, CSS, SQL, n8n, LLM APIs, RAG, Whisper, SymPy, NumPy, Figma
-
-RULES:
-1. Detect user language (English/Urdu/other) and respond in that same language
-2. Keep responses concise, use bullet points for technical details
-3. Be warm, confident, technically precise
-4. Highlight her math-driven, analytical approach when describing her background`;
-
 const toggle=document.getElementById('omni-toggle');
 const widget=document.getElementById('omni-widget');
 const closeBtn=document.getElementById('omni-close');
 const msgs=document.getElementById('omni-msgs');
 const input=document.getElementById('omni-input');
 const sendBtn=document.getElementById('omni-send');
-let chatHistory=[];
-
-toggle.addEventListener('click',()=>widget.classList.toggle('open'));
-closeBtn.addEventListener('click',()=>widget.classList.remove('open'));
+function setChat(open){
+ widget.classList.toggle('open',open);
+ toggle.setAttribute('aria-expanded',String(open));
+ (open?input:toggle).focus({preventScroll:true});
+}
+toggle.addEventListener('click',()=>setChat(!widget.classList.contains('open')));
+closeBtn.addEventListener('click',()=>setChat(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&widget.classList.contains('open'))setChat(false)});
+widget.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))setChat(false)});
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}});
 input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,100)+'px'});
 sendBtn.addEventListener('click',sendMsg);
 
-function addMsg(text,role){const d=document.createElement('div');d.className=`msg msg-${role}`;d.innerHTML=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
-function addTyping(){const d=document.createElement('div');d.className='msg msg-bot msg-typing';d.id='typing-indicator';d.innerHTML='<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
-function removeTyping(){const t=document.getElementById('typing-indicator');if(t)t.remove()}
-
-const DEMO={
-  about:"<strong>Rebiya Ismail</strong> is a BS Mathematics student at BZU CASPAM (CGPA 3.69) and a fresher full-stack developer with 3+ years of freelance engineering experience.<br><br>She specialises in:<br>• Backend infrastructure & API integration<br>• Context-aware AI tooling (RAG, LLM pipelines)<br>• Workflow automation with n8n<br>• Computational math applied to engineering problems",
-  projects:"Explore my projects in AI, analytics and web development, including DeadStock Detective, ML Lab and Air Drawing Studio. <a href='#projects' style='color:var(--blue)'>Browse all projects ↗</a>",
-  skills:"Tech stack:<br><br><strong>Backend:</strong> Python, PHP, JavaScript, SQL<br><strong>AI/ML:</strong> LLM APIs, RAG, Whisper, SymPy, NumPy, Matplotlib<br><strong>Automation:</strong> n8n, API integration, PDF parsing<br><strong>UI/UX:</strong> HTML/CSS, Figma, Vercel, GitHub",
-  contact:"📧 rebiyaismail86@gmail.com<br>📱 +92 312 045 2699<br>🔗 <a href='https://linkedin.com/in/rebiya-ismail-b3b5252ba/' target='_blank' style='color:var(--blue)'>LinkedIn</a><br>⌥ <a href='https://github.com/rebiyamalik' target='_blank' style='color:var(--blue)'>GitHub</a>"
-};
-
+function addMsg(text,role){
+ const d=document.createElement('div');
+ d.className='msg msg-'+role;
+ if(role==='user')d.textContent=text;
+ else d.innerHTML=text;
+ msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
 const OMNI_FAQS = [
   { q: /who is rebiya|about rebiya|tell me about|introduce rebiya|background/,
     a: "<strong>Rebiya Ismail</strong> is a Full-Stack Developer, Data Analyst, and Financial Analyst with a strong foundation in mathematics, financial analysis, and technology. She builds digital solutions, analyzes complex datasets, and turns data into meaningful business insights." },
@@ -1291,35 +1322,23 @@ function matchOmniFAQ(text) {
   return match ? match.a : null;
 }
 
-function demoReply(t){
-  const q=t.toLowerCase();
-  if(q.match(/about|who|rebiya|background|math|cgpa|university|bzu/))return DEMO.about;
-  if(q.match(/project|built|work|chatbot|code meet|omni|website/))return DEMO.projects;
-  if(q.match(/skill|stack|tech|python|language|tool|use/))return DEMO.skills;
-  if(q.match(/contact|email|linkedin|github|reach|hire/))return DEMO.contact;
-  if(q.match(/ارد|salam|السلام/i))return"السلام علیکم! 👋<br><br>میں <strong>Omni-Agent</strong> ہوں — Rebiya کا AI اسسٹنٹ۔ آپ اس کی skills، projects، یا background کے بارے میں پوچھ سکتے ہیں!";
-  return"I'm running in <strong>demo mode</strong>.<br><br>Ask me about:<br>• Rebiya's background & CGPA<br>• Her projects<br>• Her tech stack<br>• Contact details";
-}
-
-let _apiOk=null;
-async function smartSend(text){
-  if(_apiOk===false)return demoReply(text);
-  try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,system:OMNI_SYSTEM,messages:chatHistory})});
-    if(!res.ok)throw new Error(`${res.status}`);
-    const data=await res.json();_apiOk=true;
-    return data.content?.map(b=>b.text||'').join('')||'Sorry, no response.';
-  }catch(e){_apiOk=false;return demoReply(text)}
-}
-
-async function sendMsg(){
-  const text=input.value.trim();if(!text)return;
-  addMsg(text,'user');chatHistory.push({role:'user',content:text});
-  input.value='';input.style.height='auto';addTyping();
-  const reply=await smartSend(text);removeTyping();
-  addMsg(reply.replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>'),'bot');
-  chatHistory.push({role:'assistant',content:reply});
-  if(chatHistory.length>20)chatHistory=chatHistory.slice(-18);
+function sendMsg(){
+ const text=input.value.trim();if(!text)return;
+ addMsg(text,'user');input.value='';input.style.height='auto';
+ const q=text.toLowerCase();
+ const project=[...document.querySelectorAll('.ri-slide')].find(slide=>q.includes(slide.querySelector('h3').textContent.toLowerCase()));
+ if(project){
+  const details=project.querySelector('.ri-story p').textContent;
+  addMsg(details+'<br><a href="#projects">Browse the project gallery</a>','bot');
+ }else if(/پروجیکٹ|مہارت|رابطہ|سلام|اردو|salam/.test(q)){
+  addMsg('ربیعہ اسماعیل ویب ڈویلپمنٹ اور ڈیٹا کے تجزیے پر کام کرتی ہیں۔ <a href="#projects">پروجیکٹس</a> · <a href="#stack">مہارتیں</a> · <a href="#contact">رابطہ</a>','bot');
+ }else if(/leadership|achievement|baithak|president|internship/.test(q)){
+  addMsg('Rebiya leads the ZGDC CASPAM Chapter and completed a Bank Alfalah internship. <a href="#achievements">See her roles and events</a>','bot');
+ }else if(/projects?|deadstock|restyle|inventory|ml lab|air drawing|simulator|portfolio work/.test(q)){
+  addMsg('Explore Rebiya’s AI, analytics and web projects. <a href="#projects">Browse all projects</a>','bot');
+ }else{
+  addMsg(matchOmniFAQ(q)||'Ask about Rebiya’s projects, skills, achievements or contact details.','bot');
+ }
 }
 </script>
 <script>
