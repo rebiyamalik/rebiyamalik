@@ -550,45 +550,52 @@ html:has(#ri-intro[open]){overflow:hidden}
 @media(max-width:850px){.ri-orbit{left:-75px;opacity:.17}.ri-orbit.ri-globe{right:-66px;top:66%}}
 @media(prefers-reduced-motion:reduce){.ri-orbit{display:none}}
 </style>
+<template id="ri-opening-template">
 <dialog id="ri-intro" aria-label="Portfolio introduction">
   <video muted playsinline aria-label="Rebiya turns her laptop to reveal the portfolio"></video>
   <button type="button">Skip intro →</button>
 </dialog>
+</template>
 <script>
 (() => {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const intro = document.getElementById('ri-intro');
-  const video = intro.querySelector('video');
-  const key = 'ri-opening-v1';
-  let seen = false;
-  try { seen = sessionStorage.getItem(key); } catch {}
-  if (seen || location.hash || reduced.matches || navigator.connection?.saveData || !intro.showModal) {
-    intro.remove();
-    return;
+  const template = document.getElementById('ri-opening-template');
+  function playOpening() {
+    const intro = template.content.firstElementChild.cloneNode(true);
+    document.body.appendChild(intro);
+    const video = intro.querySelector('video');
+    if (!intro.showModal) {
+      intro.remove();
+      return;
+    }
+    let closing = false;
+    let timer = setTimeout(finish, 6500);
+    function finish() {
+      if (closing) return;
+      closing = true;
+      clearTimeout(timer);
+      video.pause();
+      intro.style.opacity = '0';
+      setTimeout(() => { intro.close(); intro.remove(); }, 360);
+    }
+    intro.querySelector('button').onclick = finish;
+    intro.oncancel = finish;
+    video.onended = video.onerror = finish;
+    video.onplaying = () => {
+      if (closing) return;
+      clearTimeout(timer);
+      timer = setTimeout(finish, 7500);
+    };
+    intro.showModal();
+    video.muted = true;
+    video.src = 'opening.mp4?v=homepage';
+    video.play().catch(finish);
   }
-  let closing = false;
-  let timer = setTimeout(finish, 3500);
-  function finish() {
-    if (closing) return;
-    closing = true;
-    clearTimeout(timer);
-    video.pause();
-    intro.style.opacity = '0';
-    setTimeout(() => { intro.close(); intro.remove(); }, 360);
-  }
-  intro.querySelector('button').onclick = finish;
-  intro.oncancel = finish;
-  video.onended = video.onerror = finish;
-  video.onplaying = () => {
-    if (closing) return;
-    clearTimeout(timer);
-    timer = setTimeout(finish, 7500);
-  };
-  intro.showModal();
-  try { sessionStorage.setItem(key,'1'); } catch {}
-  video.muted = true;
-  video.src = 'opening.mp4';
-  video.play().catch(finish);
+  playOpening();
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    document.getElementById("ri-intro")?.remove();
+    playOpening();
+  });
 })();
 </script>
 
