@@ -518,25 +518,8 @@ nav{min-height:72px;gap:24px}
 .project-preview:hover,.project-preview:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px}
 </style>
 <style>
-:root{
- color-scheme:dark;
- --bg:#050a17;--bg2:#0d1930;--bg3:#142748;--card:#0c162a;--card2:#111f38;
- --border:#243759;--bh:#385988;--blue:#82bbff;--blue-mid:#519eff;--blue-pale:#13294b;
- --slate:#dae5fa;--slate2:#c1cfe6;--slate3:#a2b5d3;--slate4:#96aaca;--slate5:#607699;
- --dark:#f3f7ff;--green:#65e5bc;--amber:#ffd176;--rose:#ff91ad;--violet:#b19aff
-}
-nav{background:rgba(5,10,23,.9);border-bottom-color:#20304b}
-.btn1,.gh-link,.orbital-core,#omni-toggle,.omni-header,.omni-send,.msg-user{background:linear-gradient(125deg,#2468ed,#284acc)}
-.nav-pill:hover{background:#2357c4!important}
-.btn2{background:var(--card)}
-.bc,.bc:hover{background:linear-gradient(140deg,#10203bea,#091426fa);box-shadow:0 16px 36px #01050f55;border-color:#20395c}
-.bc:hover{border-color:#4380e1}
-.bc::after{background:linear-gradient(120deg,#528bff0d,transparent 65%)}
-.content-card,.acard,.gh-box,.cbox,.edu-card,.exp-block{border-color:#203456}
-.hero-name{background:linear-gradient(170deg,#fff 20%,#bedbff 60%,#699df5);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 25px #255dc03d)}
-.bg-hex{opacity:.58}
-.ri-orbit{width:clamp(175px,26vw,470px);left:-2%;top:18%;opacity:.84;filter:drop-shadow(0 0 14px #1268f9a8)}
-.ri-orbit.ri-globe{width:clamp(160px,23vw,422px);right:0;top:50%;filter:drop-shadow(0 0 13px #385aff99)}
+.ri-orbit{width:clamp(175px,26vw,470px);left:-2%;top:18%;opacity:.26;filter:drop-shadow(0 0 14px var(--blue-glow))}
+.ri-orbit.ri-globe{width:clamp(160px,23vw,422px);right:0;top:50%;filter:drop-shadow(0 0 13px var(--blue-glow))}
 .ri-orbit div{animation:ri-spin 29s linear infinite}
 .ri-orbit:not(.ri-globe) i{width:34%;height:34%;left:33%;top:33%;border-width:1.6px;border-color:#8bdaff #327eff #283ec8bc #569fffe0;background:linear-gradient(130deg,#5aa4ff0c,#0514370c);transform:rotateZ(var(--angle)) translateX(89%) translateZ(var(--wave)) rotateY(81deg) rotateX(var(--tilt))}
 .ri-orbit i:nth-child(6n)::after{background:#b6eeff;box-shadow:0 0 9px 2px #2585ff;width:4px;height:4px}
@@ -546,7 +529,7 @@ nav{background:rgba(5,10,23,.9);border-bottom-color:#20304b}
 .ri-globe div::before{inset:-18%;transform:rotateX(78deg);border-color:#467dff91}
 @keyframes ri-spin{from{transform:rotateZ(-32deg) rotateX(36deg) rotateZ(0deg)}50%{transform:rotateZ(28deg) rotateX(68deg) rotateZ(180deg)}to{transform:rotateZ(-32deg) rotateX(36deg) rotateZ(360deg)}}
 @keyframes ri-earth{from{transform:rotateZ(-28deg) rotateX(15deg) rotateY(0deg)}to{transform:rotateZ(-28deg) rotateX(15deg) rotateY(360deg)}}
-@media(max-width:850px){.ri-orbit{left:-89px;opacity:.46;top:15%}.ri-orbit.ri-globe{right:-88px;top:70%}}
+@media(max-width:850px){.ri-orbit{left:-89px;opacity:.17;top:15%}.ri-orbit.ri-globe{right:-88px;top:70%}}
 @media(prefers-reduced-motion:reduce){.ri-orbit{display:none}}
 </style>
 </head>
@@ -624,7 +607,7 @@ html:has(#ri-intro[open]){overflow:hidden}
     };
     intro.showModal();
     video.muted = true;
-    video.src = 'opening.mp4?v=midnight';
+    video.src = 'opening.mp4?v=light';
     video.play().catch(finish);
   }
   playOpening();
