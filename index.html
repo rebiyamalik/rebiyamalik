@@ -532,6 +532,25 @@ nav{min-height:72px;gap:24px}
 @media(max-width:850px){.ri-orbit{left:-89px;opacity:.17;top:15%}.ri-orbit.ri-globe{right:-88px;top:70%}}
 @media(prefers-reduced-motion:reduce){.ri-orbit{display:none}}
 </style>
+<style>
+.nav-links a,.nav-logo{display:inline-block}
+.nav-links a[aria-current="location"]{color:var(--blue)}
+.nav-links a[aria-current="location"]::after{width:100%}
+.nav-links a::before{
+ content:"";position:absolute;inset:-3px -5px;pointer-events:none;
+ background:var(--blue-dim);border-radius:7px;opacity:0;transform:scale(.72)
+}
+.nav-links a[aria-current="location"]::before{opacity:1;transform:scale(1)}
+.ri-click{
+ position:fixed;pointer-events:none;z-index:10010;width:44px;height:44px;
+ border:2px solid var(--blue);border-radius:50%;background:var(--blue-dim);
+ box-shadow:0 0 0 5px var(--blue-dim),inset 0 0 0 2px #ffffff99;
+ translate:-50% -50%
+}
+@media(prefers-reduced-motion:no-preference){
+ .nav-links a::before{transition:opacity .22s,transform .34s cubic-bezier(.2,1.55,.4,1)}
+}
+</style>
 </head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDM5T4QH1P"></script>
@@ -1135,6 +1154,44 @@ async function sendMsg(){
   chatHistory.push({role:'assistant',content:reply});
   if(chatHistory.length>20)chatHistory=chatHistory.slice(-18);
 }
+</script>
+<script>
+(() => {
+  const tabs = document.querySelectorAll('.nav-links a[href^="#"]');
+  function markTab() {
+    for (const tab of tabs) {
+      if (tab.hash === location.hash) tab.setAttribute('aria-current', 'location');
+      else tab.removeAttribute('aria-current');
+    }
+  }
+  markTab();
+  window.addEventListener('hashchange', markTab);
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click', event => {
+    if (reduced.matches || !Element.prototype.animate) return;
+    const control = event.target.closest('a,button,[role="button"]');
+    if (!control && !event.detail) return;
+    if (control) {
+      control.animate([
+        { scale:'1' }, { scale:'.93', offset:.26 },
+        { scale:'1.035', offset:.66 }, { scale:'1' }
+      ], { duration:320, easing:'ease-out' });
+    }
+    const rect = control?.getBoundingClientRect();
+    const ring = document.createElement('span');
+    ring.className = 'ri-click';
+    ring.setAttribute('aria-hidden', 'true');
+    ring.style.left = (event.detail ? event.clientX : rect.left + rect.width / 2) + 'px';
+    ring.style.top = (event.detail ? event.clientY : rect.top + rect.height / 2) + 'px';
+    (event.target.closest('dialog[open]') || document.body).appendChild(ring);
+    const ripple = ring.animate([
+      { transform:'scale(.12)', opacity:1 },
+      { transform:'scale(1.42)', opacity:0 }
+    ], { duration:490, easing:'cubic-bezier(.15,.65,.28,1)', fill:'forwards' });
+    ripple.onfinish = ripple.oncancel = () => ring.remove();
+  }, true);
+})();
 </script>
 </body>
 </html>
