@@ -533,6 +533,64 @@ nav{min-height:72px;gap:24px}
   
   
 <body>
+<style>
+#ri-intro{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;overflow:hidden;background:var(--bg);cursor:auto;transition:opacity .35s}
+#ri-intro::backdrop{background:transparent}
+html:has(#ri-intro[open]){overflow:hidden}
+#ri-intro video{display:block;width:100%;height:100%;object-fit:contain}
+#ri-intro button{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));right:24px;border:1px solid var(--bh);padding:12px 20px;border-radius:32px;background:var(--card);color:var(--blue);font:700 14px Nunito,sans-serif;cursor:pointer}
+.ri-orbit{position:fixed;z-index:0;pointer-events:none;width:clamp(145px,18vw,310px);aspect-ratio:1;left:1%;top:18%;perspective:950px;opacity:.26;color:var(--blue)}
+.ri-orbit.ri-globe{left:auto;right:0;top:58%;width:clamp(135px,16vw,270px);color:var(--blue-mid)}
+.ri-orbit div{position:absolute;inset:0;transform-style:preserve-3d;animation:ri-turn 40s linear infinite}
+.ri-globe div{animation-duration:56s;animation-direction:reverse}
+.ri-orbit i{position:absolute;left:34%;top:34%;width:32%;height:32%;border-radius:50%;border:1px solid currentColor;transform:rotateZ(var(--angle)) translateX(101%) rotateY(90deg)}
+.ri-globe i{inset:5%;width:90%;height:90%;transform-origin:center;transform:rotateY(var(--angle))}
+.ri-orbit i:nth-child(6n)::after{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;background:currentColor;border-radius:50%}
+@keyframes ri-turn{from{transform:rotateZ(-25deg) rotateX(53deg) rotateY(0deg)}to{transform:rotateZ(335deg) rotateX(53deg) rotateY(360deg)}}
+@media(max-width:850px){.ri-orbit{left:-75px;opacity:.17}.ri-orbit.ri-globe{right:-66px;top:66%}}
+@media(prefers-reduced-motion:reduce){.ri-orbit{display:none}}
+</style>
+<dialog id="ri-intro" aria-label="Portfolio introduction">
+  <video muted playsinline aria-label="Rebiya turns her laptop to reveal the portfolio"></video>
+  <button type="button">Skip intro →</button>
+</dialog>
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const intro = document.getElementById('ri-intro');
+  const video = intro.querySelector('video');
+  const key = 'ri-opening-v1';
+  let seen = false;
+  try { seen = sessionStorage.getItem(key); } catch {}
+  if (seen || location.hash || reduced.matches || navigator.connection?.saveData || !intro.showModal) {
+    intro.remove();
+    return;
+  }
+  let closing = false;
+  let timer = setTimeout(finish, 3500);
+  function finish() {
+    if (closing) return;
+    closing = true;
+    clearTimeout(timer);
+    video.pause();
+    intro.style.opacity = '0';
+    setTimeout(() => { intro.close(); intro.remove(); }, 360);
+  }
+  intro.querySelector('button').onclick = finish;
+  intro.oncancel = finish;
+  video.onended = video.onerror = finish;
+  video.onplaying = () => {
+    if (closing) return;
+    clearTimeout(timer);
+    timer = setTimeout(finish, 7500);
+  };
+  intro.showModal();
+  try { sessionStorage.setItem(key,'1'); } catch {}
+  video.muted = true;
+  video.src = 'opening.mp4';
+  video.play().catch(finish);
+})();
+</script>
 
 <canvas id="aurora-canvas"></canvas>
 <div class="bg-hex"></div>
@@ -544,6 +602,18 @@ nav{min-height:72px;gap:24px}
 <div class="dark-ring dr3"></div>
 <div class="particles" id="particles"></div>
 
+<div class="ri-orbit" aria-hidden="true"><div></div></div>
+<div class="ri-orbit ri-globe" aria-hidden="true"><div></div></div>
+<script>
+document.querySelectorAll('.ri-orbit div').forEach((shape, index) => {
+  const count = index ? 18 : 48;
+  for (let i = 0; i < count; i++) {
+    const ring = document.createElement('i');
+    ring.style.setProperty('--angle', i * (index ? 180 : 360) / count + 'deg');
+    shape.appendChild(ring);
+  }
+});
+</script>
 <div id="cd"></div>
 <div id="cr"></div>
 
