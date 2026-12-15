@@ -553,13 +553,14 @@ nav{min-height:72px;gap:24px}
 </style>
 <style>
 #hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 4vw;align-content:center;justify-items:start;text-align:left;padding:clamp(110px,14vh,155px) max(6vw,calc((100vw - 1376px)/2)) 70px;isolation:isolate;overflow:hidden}
+#hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#f0f4f8da,transparent 52%)}
 #hero .hero-tag{font-size:clamp(.59rem,.74vw,.68rem);line-height:1.6;letter-spacing:.09em;margin-bottom:26px;padding:8px 16px}
 #hero .hero-name,#hero .hero-g1,#hero .hero-g2{font-size:clamp(4rem,7.9vw,8.1rem)}
 #hero .hero-formula{font-size:clamp(.73rem,1vw,.88rem);line-height:1.6}
 #hero .hero-sub{margin:0 0 28px;padding:0;line-height:1.75}
 #hero .cta-row{justify-content:flex-start;padding:0}
 #hero .ri-portrait{position:relative;grid-column:2;grid-row:1/6;align-self:center;justify-self:center;width:100%;aspect-ratio:1;isolation:isolate}
-.ri-portrait .ri-band{position:absolute;width:160%;height:104%;left:-28%;top:-2%;z-index:-1;pointer-events:none}
+.ri-portrait .ri-band{position:absolute;width:160%;height:104%;left:-28%;top:-2%;z-index:-1;pointer-events:none;mask-image:linear-gradient(to right,transparent 12%,black 20%)}
 .ri-face{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 7px #ffffff9c,0 25px 70px #123c9624}
 .ri-face video,.ri-face canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ri-face canvas{pointer-events:none}
@@ -1278,4 +1279,3 @@ async function sendMsg(){
 </script>
 </body>
 </html>
-
