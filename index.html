@@ -749,13 +749,7 @@ html:has(#ri-intro[open]){overflow:hidden}
     video.src = 'ri-flip.mp4';
     video.play().catch(finish);
   }
-  const key = 'ri-opening-seen';
-  let seen = false;
-  try { seen = sessionStorage.getItem(key) === '1'; } catch {}
-  if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    try { sessionStorage.setItem(key, '1'); } catch {}
-    playOpening();
-  }
+  playOpening();
 })();
 </script>
 
