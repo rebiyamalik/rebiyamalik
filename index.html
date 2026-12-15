@@ -655,7 +655,16 @@ body .ri-orbit:not(.ri-globe){mask-image:linear-gradient(90deg,black 5%,#0003 48
 }
 .ri-links svg{vertical-align:middle;margin-left:3px}
 #projects .ri-index button[aria-pressed=true]{color:white}
-</style></head>
+</style><style>
+#achievements .content-card{transition:transform .25s ease,box-shadow .25s ease;overflow:hidden}
+#achievements .content-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(37,99,235,.12)}
+.achievement-visual{display:block;position:relative;overflow:hidden;border-radius:12px;margin:0 0 16px;aspect-ratio:16/9;background:var(--blue-pale)}
+.achievement-visual img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .45s ease}
+.achievement-visual:hover img{transform:scale(1.045)}
+.achievement-visual span{position:absolute;bottom:8px;right:8px;background:#172554;color:white;padding:6px 10px;border-radius:20px;font-size:.72rem}
+@media(prefers-reduced-motion:reduce){#achievements .content-card,.achievement-visual img{transition:none;transform:none!important}}
+</style>
+</head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDM5T4QH1P"></script>
 <script>
@@ -733,12 +742,13 @@ html:has(#ri-intro[open]){overflow:hidden}
     video.src = 'ri-flip.mp4';
     video.play().catch(finish);
   }
-  playOpening();
-  window.addEventListener("pageshow", event => {
-    if (!event.persisted) return;
-    document.getElementById("ri-intro")?.remove();
+  const key = 'ri-opening-seen';
+  let seen = false;
+  try { seen = sessionStorage.getItem(key) === '1'; } catch {}
+  if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    try { sessionStorage.setItem(key, '1'); } catch {}
     playOpening();
-  });
+  }
 })();
 </script>
 
@@ -1007,6 +1017,7 @@ root.querySelector('#ri-chat').onclick=()=>document.getElementById('omni-toggle'
   <div class="content-card-grid">
     <article class="content-card">
       <div class="achievement-year">2026–2027</div>
+      <a class="achievement-visual" href="previews/zgdc.webp" target="_blank" rel="noopener"><img src="previews/zgdc.webp" alt="Actual chapter website screenshot" loading="lazy" decoding="async"><span>Website preview ↗</span></a>
       <h3>President — ZGDC CASPAM Chapter</h3>
       <p>Leading the Zakariyan Google Developer Club's CASPAM Chapter at Bahauddin Zakariya University, Multan, and supporting student learning, collaboration, and technology initiatives.</p>
       <a href="https://zgdccaspamchapter.vercel.app/" target="_blank" rel="noopener" class="plive">Chapter Website ↗</a>
@@ -1033,12 +1044,14 @@ root.querySelector('#ri-chat').onclick=()=>document.getElementById('omni-toggle'
     </article>
     <article class="content-card">
       <div class="achievement-year">2025</div>
+      <a class="achievement-visual" href="previews/code-meet.webp" target="_blank" rel="noopener"><img src="previews/code-meet.webp" alt="Actual CODE MEET event website screenshot" loading="lazy" decoding="async"><span>Website preview ↗</span></a>
       <h3>Lead — CODE MEET 2025</h3>
       <p>Led CODE MEET 2025, helping coordinate the event and its activities for the university technology community.</p>
       <a href="https://code-meet-2025.vercel.app/" target="_blank" rel="noopener" class="plive">Event Website ↗</a>
     </article>
     <article class="content-card">
       <div class="achievement-year">2025</div>
+      <a class="achievement-visual" href="previews/code-meet.webp" target="_blank" rel="noopener"><img src="previews/code-meet.webp" alt="Actual CODE MEET event website screenshot; not a photograph of the speaker" loading="lazy" decoding="async"><span>Website preview ↗</span></a>
       <h3>Speaker — CODE MEET 2025</h3>
       <p>Spoke at CODE MEET 2025, sharing ideas and engaging with the student technology community.</p>
     </article>
