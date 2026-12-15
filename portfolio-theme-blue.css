@@ -1,0 +1,62 @@
+/* Theme preferences for the original blue portfolio; its light design is preserved. */
+:root{
+  --theme-action:#2563eb;--theme-action-hover:#1d4ed8;--theme-action-text:#fff;
+  --theme-nav:#f0f4f8e0;--theme-shadow:0 12px 32px #0f172a12;
+  --theme-focus:#2563eb;
+}
+:root[data-theme="dark"]{
+  --bg:#0d1627;--bg2:#131f35;--bg3:#1b2a44;
+  --card:#152136;--card2:#1b2942;
+  --border:#82afff24;--bh:#82afff55;
+  --blue:#a5c6ff;--blue-mid:#75a9ff;--blue-light:#93c5fd;
+  --blue-pale:#203b69;--blue-dim:#78a7ff19;--blue-glow:#5e9bff30;
+  --slate:#e2eafa;--slate2:#cbd9ef;--slate3:#adbed8;--slate4:#9aadc9;--slate5:#60728f;
+  --dark:#f0f6ff;--white:#fff;--green:#80e0a3;--amber:#f5bc70;--violet:#c9b5ff;--rose:#ffa6bd;
+  --theme-action:#3670e9;--theme-action-hover:#4782fa;--theme-action-text:#fff;
+  --theme-nav:#101c2deb;--theme-shadow:0 12px 32px #0004;--theme-focus:#b3d0ff;
+}
+.theme-switch{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--bh);border-radius:100px;background:var(--card);padding:3px;white-space:nowrap;flex-shrink:0}
+.theme-switch button{appearance:none;padding:6px 8px;line-height:1.2;border:0;border-radius:100px;background:transparent;font:700 .69rem Nunito,sans-serif;color:var(--slate2);cursor:pointer}
+.theme-switch button[aria-pressed=true]{color:var(--theme-action-text);background:var(--theme-action)}
+.theme-switch button:hover:not([aria-pressed=true]){background:var(--blue-pale);color:var(--blue)}
+.theme-switch button:focus-visible{outline:2px solid var(--theme-focus);outline-offset:2px}
+nav{gap:clamp(12px,1.7vw,24px)}
+.nav-links{min-width:0;gap:clamp(10px,1.25vw,22px)}
+@media(max-width:1190px){
+ nav{flex-wrap:wrap;flex-direction:row;justify-content:space-between;gap:9px;padding:12px 24px}
+ nav .nav-links{order:3;flex-basis:100%;justify-content:flex-start;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 0 5px}
+ nav .nav-links li{flex:0 0 auto}
+ nav .nav-links::-webkit-scrollbar{display:none}
+ html{scroll-padding-top:106px}
+}
+@media(max-width:768px){nav{padding:11px 16px}}
+@media(pointer:coarse){#cd,#cr,.fp{display:none!important}body,button,a{cursor:auto!important}}
+/* Only explicit dark mode (or Auto when the OS requests dark) changes the original palette. */
+:root[data-theme=dark] body{background:var(--bg);color:var(--slate)}
+:root[data-theme=dark] nav{background:var(--theme-nav);border-color:var(--border);box-shadow:var(--theme-shadow)}
+:root[data-theme=dark] #hero::before{background:linear-gradient(90deg,#0d1627e8,transparent 65%)}
+:root[data-theme=dark] .bg-hex{opacity:.65}
+:root[data-theme=dark] #aurora-canvas{opacity:.39}
+:root[data-theme=dark] .ri-face{box-shadow:0 0 0 7px #263c61,0 24px 65px #0006}
+:root[data-theme=dark] .btn1,:root[data-theme=dark] .gh-link{background:var(--theme-action);color:var(--theme-action-text)}
+:root[data-theme=dark] .btn1:hover,:root[data-theme=dark] .gh-link:hover{background:var(--theme-action-hover)}
+:root[data-theme=dark] .btn2{background:var(--card);color:var(--blue);border-color:var(--bh)}
+:root[data-theme=dark] .nav-pill{background:var(--blue-pale);color:var(--blue)!important;border-color:var(--bh)}
+:root[data-theme=dark] .nav-pill:hover{background:var(--theme-action)!important;color:white!important}
+:root[data-theme=dark] .bc{background:linear-gradient(135deg,#152136ed,#1a2b46d9);border-color:var(--border);box-shadow:var(--theme-shadow)}
+:root[data-theme=dark] .bc:hover{background:var(--card2);border-color:var(--bh)}
+:root[data-theme=dark] .bc::after{background:none}
+:root[data-theme=dark] .ri-stage{background:var(--card);border-color:var(--border);box-shadow:var(--theme-shadow)}
+:root[data-theme=dark] #projects button{background:var(--card);color:var(--slate);border-color:var(--bh)}
+:root[data-theme=dark] #projects button:hover{background:var(--blue-pale);color:var(--blue)}
+:root[data-theme=dark] #projects button[aria-pressed=true],:root[data-theme=dark] #projects .ri-links :first-child{background:var(--theme-action);color:#fff;border-color:var(--theme-action)}
+:root[data-theme=dark] .ri-story p,:root[data-theme=dark] .ri-tech{color:var(--slate2)}
+:root[data-theme=dark] .ri-meta,:root[data-theme=dark] #ri-count,:root[data-theme=dark] .ri-index span{color:var(--blue)}
+:root[data-theme=dark] .ri-meta span{background:var(--blue-pale);color:var(--blue)}
+:root[data-theme=dark] #projects .ri-index button[aria-pressed=true] span{color:#fff}
+:root[data-theme=dark] #projects .ri-links>*{color:var(--blue);border-color:var(--bh)}
+:root[data-theme=dark] .ri-picture{background:var(--bg3)}
+:root[data-theme=dark] .acard,:root[data-theme=dark] .content-card,:root[data-theme=dark] .gh-box,:root[data-theme=dark] .cbox,:root[data-theme=dark] .edu-card,:root[data-theme=dark] .skill-cat{border-color:var(--border);box-shadow:var(--theme-shadow)}
+:root[data-theme=dark] .omni-header,:root[data-theme=dark] .msg-user,:root[data-theme=dark] #omni-toggle,:root[data-theme=dark] .omni-send,:root[data-theme=dark] .orbital-core{background:var(--theme-action);color:white}
+:root[data-theme=dark] #ri-intro{background:#0d1627}
+:root[data-theme=dark] #ri-intro button{background:var(--card);color:var(--blue)}
