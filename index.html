@@ -772,6 +772,60 @@ body .ri-orbit:not(.ri-globe){mask-image:linear-gradient(90deg,black 5%,#0003 48
 }
 </style>
 
+<style id="ri-project-demo-style">
+/* The existing carousel and original photos stay intact; the demo is an optional view. */
+#projects .ri-picture.ri-demo-ready{min-height:480px;background:#0b1831}
+#projects .ri-picture.ri-demo-ready:not(.ri-show-original)>:not(.ri-demo-shell){visibility:hidden;pointer-events:none}
+#projects .ri-demo-shell{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;min-width:0;animation:none;color:#eaf3ff;background:linear-gradient(150deg,#102744,#081326);padding:12px 14px 13px;gap:8px}
+#projects .ri-demo-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+#projects .ri-demo-bar strong{font:700 .78rem Outfit,sans-serif;letter-spacing:.025em;color:#def0ff}
+#projects .ri-demo-bar button,#projects .ri-demo-controls button{border:1px solid #8cb6ff64;border-radius:9px;background:#142e51;color:#edf5ff;padding:8px 10px;font:700 .74rem Nunito,sans-serif;min-height:36px;white-space:nowrap}
+#projects .ri-demo-bar button:hover,#projects .ri-demo-controls button:hover{background:#295b99;color:white;transform:none}
+#projects .ri-demo-area{flex:1;display:flex;flex-direction:column;min-height:0;justify-content:center}
+#projects .ri-demo-canvas{width:100%;height:auto;aspect-ratio:720/410;display:block;border-radius:12px;min-height:0;object-fit:contain;background:#07162d}
+#projects .ri-demo-caption{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;min-height:62px;padding:3px 3px 0}
+#projects .ri-demo-caption b{font:700 .91rem Outfit,sans-serif;color:#f3f8ff}
+#projects .ri-demo-caption span{font:600 .77rem/1.36 Nunito,sans-serif;color:#bcd3f4}
+#projects .ri-demo-controls{display:flex;align-items:center;gap:7px;min-width:0}
+#projects .ri-demo-controls input{width:100%;min-width:45px;accent-color:#71a8ff;cursor:pointer}
+#projects .ri-demo-controls small{font:600 .7rem var(--mono);color:#bad0ef;white-space:nowrap}
+#projects .ri-show-original .ri-demo-shell{background:none;pointer-events:none}
+#projects .ri-show-original .ri-demo-bar{pointer-events:auto;align-self:flex-end}
+#projects .ri-show-original .ri-demo-bar strong,#projects .ri-show-original .ri-demo-area,#projects .ri-show-original .ri-demo-controls{display:none}
+#projects .ri-study{width:100%;border-top:1px solid var(--bh);margin-top:15px;padding-top:12px}
+#projects .ri-study summary{font:700 .86rem Nunito,sans-serif;color:var(--blue);cursor:pointer}
+#projects .ri-study dl{display:grid;gap:9px;margin:12px 0 2px;font:500 .82rem/1.5 Nunito,sans-serif;color:var(--slate2)}
+#projects .ri-study dt{font-weight:800;color:var(--dark);margin-bottom:1px}
+#projects .ri-study dd{margin-left:0}
+#projects .ri-demo-controls button:focus-visible,#projects .ri-demo-bar button:focus-visible,#projects .ri-demo-controls input:focus-visible{outline:2px solid #b3d9ff;outline-offset:2px}
+.ri-mobile-menu{display:none}
+@media(max-width:800px){
+ #projects .ri-picture.ri-demo-ready{height:auto;min-height:clamp(345px,76vw,500px)}
+ #projects .ri-demo-shell{position:relative;width:100%;min-height:inherit;justify-content:space-between}
+ #projects .ri-show-original .ri-demo-shell{position:absolute}
+ #projects .ri-picture.ri-demo-ready:not(.ri-show-original)>:not(.ri-demo-shell){position:absolute;inset:0}
+ #projects .ri-demo-shell .ri-demo-canvas{max-height:330px}
+}
+@media(max-width:768px){
+ nav.ri-mobile-ready{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;flex-direction:row;padding:10px 12px;min-height:60px}
+ nav.ri-mobile-ready .nav-logo{grid-column:1;grid-row:1;justify-self:start}
+ nav.ri-mobile-ready .theme-switch{grid-column:2;grid-row:1;justify-self:end}
+ nav.ri-mobile-ready .ri-mobile-menu{display:block;grid-column:3;grid-row:1;border:1px solid var(--bh);background:var(--card);color:var(--dark);font:700 .78rem Nunito,sans-serif;border-radius:9px;padding:9px 10px;cursor:pointer}
+ nav.ri-mobile-ready .nav-links{display:none;grid-column:1/-1;grid-row:2;overflow:visible;white-space:normal;margin:0;padding:9px 0 4px;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ nav.ri-mobile-ready.ri-menu-open .nav-links{display:grid}
+ nav.ri-mobile-ready .nav-links li{min-width:0}
+ nav.ri-mobile-ready .nav-links a{display:flex;align-items:center;justify-content:center;padding:10px 4px;min-height:44px;font-size:.67rem;text-align:center;letter-spacing:.025em}
+ nav.ri-mobile-ready .nav-pill{padding:6px 3px!important}
+ html{scroll-padding-top:75px}
+}
+@media(max-width:380px){
+ #projects .ri-demo-shell{padding:10px 8px;gap:5px}
+ #projects .ri-demo-caption{min-height:70px}
+ #projects .ri-demo-controls button{padding:7px 8px;font-size:.69rem}
+ nav.ri-mobile-ready{gap:5px;padding-inline:9px}
+}
+
+</style>
 </head>
 <body>
 <style>
@@ -994,7 +1048,7 @@ reduced.addEventListener?.('change',idle);idle();
 <div class="ri-toolbar"><div class="ri-filters" aria-label="Filter projects"><button type="button" aria-pressed="true" data-group="All">All</button><button type="button" aria-pressed="false" data-group="AI & ML">AI & ML</button><button type="button" aria-pressed="false" data-group="Analytics">Analytics</button><button type="button" aria-pressed="false" data-group="Web">Web</button></div>
 <div class="ri-controls"><span aria-live="polite" id="ri-count">01 / 17</span><button type="button" aria-label="Previous project">←</button><button type="button" aria-label="Next project">→</button></div></div>
 <div class="ri-stage" tabindex="0" aria-label="Project slides. Use the left and right arrow keys.">
-<article class="ri-slide" data-group="Analytics" ><div class="ri-picture" style="--wash:#dceaff"><div class="ri-photo"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Related photograph for DeadStock Detective" loading="eager" decoding="async"><span>Related photography · Unsplash</span></div></div><div class="ri-story"><div class="ri-meta">Analytics <span>Live</span></div><h3>DeadStock Detective</h3><p>Which products are tying up cash? This dashboard flags slow-moving stock, shows how much money is at risk in PKR and lets retailers compare ways to recover it.</p><div class="ri-tech">Inventory · Next.js · Python</div><div class="ri-links"><a href="https://deadstock-detective-liart.vercel.app" target="_blank" rel="noopener">Open project <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a><a href="https://github.com/rebiyamalik/Deadstock-Detective" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a></div></div></article>
+<article class="ri-slide" data-group="Analytics" ><div class="ri-picture" style="--wash:#dceaff"><div class="ri-photo"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Related photograph for DeadStock Detective" loading="lazy" decoding="async"><span>Related photography · Unsplash</span></div></div><div class="ri-story"><div class="ri-meta">Analytics <span>Live</span></div><h3>DeadStock Detective</h3><p>Which products are tying up cash? This dashboard flags slow-moving stock, shows how much money is at risk in PKR and lets retailers compare ways to recover it.</p><div class="ri-tech">Inventory · Next.js · Python</div><div class="ri-links"><a href="https://deadstock-detective-liart.vercel.app" target="_blank" rel="noopener">Open project <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a><a href="https://github.com/rebiyamalik/Deadstock-Detective" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a></div></div></article>
 <article class="ri-slide" data-group="AI & ML" hidden><div class="ri-picture" style="--wash:#e9e6ff"><div class="ri-photo"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Related photograph for ML Lab" loading="lazy" decoding="async"><span>Related photography · Unsplash</span></div></div><div class="ri-story"><div class="ri-meta">AI & ML <span>Live</span></div><h3>ML Lab</h3><p>A hands-on course for MATH 461. Pull a cord to collect a key, then open a lesson door to explore an algorithm, its mathematics and its applications.</p><div class="ri-tech">Machine learning · JavaScript</div><div class="ri-links"><a href="https://machienelearning-project.vercel.app/#home" target="_blank" rel="noopener">Open project <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a><a href="https://github.com/rebiyamalik/ML-Lab-learning" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a></div></div></article>
 <article class="ri-slide" data-group="AI & ML" hidden><div class="ri-picture" style="--wash:#fce7ed"><div class="ri-photo"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Related photograph for ReStyle AI" loading="lazy" decoding="async"><span>Related photography · Unsplash</span></div></div><div class="ri-story"><div class="ri-meta">AI & ML <span>In development</span></div><h3>ReStyle AI</h3><p>A thrift storefront with a virtual fitting room. Shoppers can preview selected looks on built-in models. Personal photo try-on is still in development.</p><div class="ri-tech">React · Vite · Computer vision</div><div class="ri-links"><a href="https://restyle-ai-gamma.vercel.app" target="_blank" rel="noopener">Open project <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a><a href="https://github.com/rebiyamalik/ReStyle-AI" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a></div></div></article>
 <article class="ri-slide" data-group="Analytics" hidden><div class="ri-picture" style="--wash:#e2edff"><a href="previews/export-risk.webp" target="_blank" rel="noopener"><img src="previews/export-risk.webp" loading="lazy" alt="Fruit Export Simulator preview"></a></div><div class="ri-story"><div class="ri-meta">Analytics <span>Completed</span></div><h3>Fruit Export Simulator</h3><p>Compare shipment risks for 20 types of fruit. Change the route, temperature or selling price and see how spoilage affects a Pakistani exporter’s potential profit.</p><div class="ri-tech">Streamlit · Monte Carlo</div><div class="ri-links"><a href="https://mango-export-loss-simulator-2s7uz3btsedotbuufxmn8a.streamlit.app" target="_blank" rel="noopener">Open project <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a><a href="https://github.com/rebiyamalik/mango-export-loss-simulator" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13L13 3M3 3h10v10"/></svg></a></div></div></article>
@@ -1112,57 +1166,57 @@ root.querySelector('#ri-chat').onclick=()=>setChat(true);
   <div class="content-card-grid">
     <article class="content-card" data-topic="Leadership">
       <div class="achievement-year">2026–2027</div>
-      <a style="--tone:#103c9a;--light:#248fa7" class="achievement-visual" href="previews/zgdc.webp" target="_blank" rel="noopener"><div class="ri-cover" aria-hidden="true"><b>ZGDC</b><small>Chapter president</small></div><img width="960" height="540" src="previews/zgdc.webp" alt="Actual chapter website screenshot" loading="eager" fetchpriority="low" decoding="async"><span>Website preview ↗</span></a>
+      <a style="--tone:#103c9a;--light:#248fa7" class="achievement-visual" href="previews/zgdc.webp" target="_blank" rel="noopener"><div class="ri-cover" aria-hidden="true"><b>ZGDC</b><small>Chapter president</small></div><img width="960" height="540" src="previews/zgdc.webp" alt="Actual chapter website screenshot" loading="lazy" fetchpriority="low" decoding="async"><span>Website preview ↗</span></a>
       <h3>President — ZGDC CASPAM Chapter</h3>
       <p>Leading the Zakariyan Google Developer Club's CASPAM Chapter at Bahauddin Zakariya University, Multan, and supporting student learning, collaboration, and technology initiatives.</p>
       <a href="https://zgdccaspamchapter.vercel.app/" target="_blank" rel="noopener" class="plive">Chapter Website ↗</a>
     </article>
     <article class="content-card" data-topic="Design">
       <div class="achievement-year">2026–2027 &amp; 2025–2026</div>
-      <a style="--tone:#392597;--light:#db4273" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-desk-with-a-keyboard-pencils-and-various-color-samples-8dgFq8Vbelo" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Andy Brown on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>ZDS + ZBDS</b><small>Graphic design</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1667489023368-ae581baa5df5?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1716471330463-f475b00f0506?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: Graphic designer’s desk with color swatches, pencils and a keyboard; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#392597;--light:#db4273" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-desk-with-a-keyboard-pencils-and-various-color-samples-8dgFq8Vbelo" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Andy Brown on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>ZDS + ZBDS</b><small>Graphic design</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1667489023368-ae581baa5df5?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1716471330463-f475b00f0506?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: Graphic designer’s desk with color swatches, pencils and a keyboard; not a photo of the actual achievement" loading="lazy" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Graphic Designer — ZDS &amp; ZBDS</h3>
       <p>Served as Graphic Designer for the Zakariyan Debating Society and Zakariyan Blood Donating Society across the 2025–2026 and 2026–2027 terms.</p>
     </article>
     <article class="content-card" data-topic="Internship">
       <div class="achievement-year">2026</div>
-      <a style="--tone:#8b153e;--light:#de5738" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/looking-up-at-the-side-of-a-tall-building-g6yEpOJ7M7k" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Markus Spiske on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>Alfalah</b><small>Corporate banking</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1636885871145-6682ab924845?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: Modern banking and finance district office building; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#8b153e;--light:#de5738" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/looking-up-at-the-side-of-a-tall-building-g6yEpOJ7M7k" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Markus Spiske on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>Alfalah</b><small>Corporate banking</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1636885871145-6682ab924845?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: Modern banking and finance district office building; not a photo of the actual achievement" loading="lazy" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Internship — Bank Alfalah Corporate Branch</h3>
       <p>Completed an internship at Bank Alfalah's Corporate Branch in 2026.</p>
     </article>
     <article class="content-card" data-topic="Events">
       <div class="achievement-year">2026</div>
-      <a style="--tone:#144296;--light:#15856d" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/six-colleagues-collaborating-around-a-conference-table-with-laptops-RdEFWm0N84o" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Ngital on Unsplash (not a photograph of the actual event)"><div class="ri-cover" aria-hidden="true"><b>AI Baithak</b><small>Session 02</small></div><img width="960" height="540" data-backup="previews/zgdc.webp" src="https://images.unsplash.com/photo-1781246212288-7fa538344718?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" loading="eager" fetchpriority="low" decoding="async" alt="Related photograph: colleagues collaborating on laptops around a conference table; not a photo of the actual event"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#144296;--light:#15856d" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/six-colleagues-collaborating-around-a-conference-table-with-laptops-RdEFWm0N84o" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Ngital on Unsplash (not a photograph of the actual event)"><div class="ri-cover" aria-hidden="true"><b>AI Baithak</b><small>Session 02</small></div><img width="960" height="540" data-backup="previews/zgdc.webp" src="https://images.unsplash.com/photo-1781246212288-7fa538344718?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" loading="lazy" fetchpriority="low" decoding="async" alt="Related photograph: colleagues collaborating on laptops around a conference table; not a photo of the actual event"><span>Related photo · Unsplash ↗</span></a>
       <h3>AI Baithak — Session 2</h3>
       <p>Contributed to AI Baithak Session 2, supporting student engagement and technology-focused activities.</p>
     </article>
     <article class="content-card" data-topic="Leadership">
       <div class="achievement-year">2025–2026</div>
-      <a style="--tone:#24307e;--light:#9c5395" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-group-of-people-sitting-around-a-conference-table-TcvZEb8cSJI" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Musemind UX Agency on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>ZDS</b><small>General secretary</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1521737711867-e3b97375f902?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1716703435453-a7733d600d68?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: Team discussing plans around a meeting table; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#24307e;--light:#9c5395" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-group-of-people-sitting-around-a-conference-table-TcvZEb8cSJI" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Musemind UX Agency on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>ZDS</b><small>General secretary</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1521737711867-e3b97375f902?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1716703435453-a7733d600d68?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: Team discussing plans around a meeting table; not a photo of the actual achievement" loading="lazy" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>General Secretary — Zakariyan Debating Society</h3>
       <p>Served as General Secretary, contributing to society coordination, communication, and student activities.</p>
     </article>
     <article class="content-card" data-topic="Leadership">
       <div class="achievement-year">2025</div>
-      <a style="--tone:#132662;--light:#2c63e3" class="achievement-visual" href="previews/code-meet.webp" target="_blank" rel="noopener"><div class="ri-cover" aria-hidden="true"><b>CODE MEET</b><small>Event lead</small></div><img width="960" height="540" src="previews/code-meet.webp" alt="Actual CODE MEET event website screenshot" loading="eager" fetchpriority="low" decoding="async"><span>Website preview ↗</span></a>
+      <a style="--tone:#132662;--light:#2c63e3" class="achievement-visual" href="previews/code-meet.webp" target="_blank" rel="noopener"><div class="ri-cover" aria-hidden="true"><b>CODE MEET</b><small>Event lead</small></div><img width="960" height="540" src="previews/code-meet.webp" alt="Actual CODE MEET event website screenshot" loading="lazy" fetchpriority="low" decoding="async"><span>Website preview ↗</span></a>
       <h3>Lead — CODE MEET 2025</h3>
       <p>Led CODE MEET 2025, helping coordinate the event and its activities for the university technology community.</p>
       <a href="https://code-meet-2025.vercel.app/" target="_blank" rel="noopener" class="plive">Event Website ↗</a>
     </article>
     <article class="content-card" data-topic="Events">
       <div class="achievement-year">2025</div>
-      <a style="--tone:#104476;--light:#3787ad" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/RfiBK6Y_upQ" target="_blank" rel="noopener"><div class="ri-cover" aria-hidden="true"><b>CODE MEET</b><small>Speaker</small></div><img width="960" height="540" data-backup="previews/code-meet.webp" src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: a speaker addressing an auditorium; not a photo of CODE MEET 2025" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#104476;--light:#3787ad" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/RfiBK6Y_upQ" target="_blank" rel="noopener"><div class="ri-cover" aria-hidden="true"><b>CODE MEET</b><small>Speaker</small></div><img width="960" height="540" data-backup="previews/code-meet.webp" src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: a speaker addressing an auditorium; not a photo of CODE MEET 2025" loading="lazy" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Speaker — CODE MEET 2025</h3>
       <p>Spoke at CODE MEET 2025, sharing ideas and engaging with the student technology community.</p>
     </article>
     <article class="content-card" data-topic="Events">
       <div class="achievement-year">Campus event</div>
-      <a style="--tone:#47277d;--light:#ac4670" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-modern-podium-with-a-microphone-on-a-stage-bWRX_obQAl8" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Wesley Tingey on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>Andaz-e-Bayan</b><small>Event host</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1720749252258-3c4002253c96?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1764874299006-bf4266427ec9?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: Stage podium and microphone ready for a public-speaking event; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#47277d;--light:#ac4670" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-modern-podium-with-a-microphone-on-a-stage-bWRX_obQAl8" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Wesley Tingey on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>Andaz-e-Bayan</b><small>Event host</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1720749252258-3c4002253c96?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1764874299006-bf4266427ec9?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: Stage podium and microphone ready for a public-speaking event; not a photo of the actual achievement" loading="lazy" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Host — Andaz-e-Bayan Aur</h3>
       <p>Hosted the Andaz-e-Bayan Aur event.</p>
     </article>
     <article class="content-card" data-topic="Leadership">
       <div class="achievement-year">2024–2025</div>
-      <a style="--tone:#205371;--light:#008877" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/people-with-hands-gathered-in-the-middle-ABVE1cyT7hk" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Camylla Battani on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>ZDS + ZBDS</b><small>Community service</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1542323228-002ac256e7b8?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: People joining hands to represent teamwork and community service; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#205371;--light:#008877" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/people-with-hands-gathered-in-the-middle-ABVE1cyT7hk" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Camylla Battani on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>ZDS + ZBDS</b><small>Community service</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1542323228-002ac256e7b8?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: People joining hands to represent teamwork and community service; not a photo of the actual achievement" loading="lazy" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Executive Member — ZDS &amp; ZBDS</h3>
       <p>Served as an Executive Member of the Zakariyan Debating Society and Zakariyan Blood Donating Society.</p>
     </article>
@@ -1245,7 +1299,7 @@ root.querySelector('#ri-chat').onclick=()=>setChat(true);
 (function(){
   const cv=document.getElementById('aurora-canvas');
   const ctx=cv.getContext('2d');
-  let W,H,t=0;
+  let W,H,t=0,previousFrame=0,auroraRAF=0;
   const blobs=[
     {x:.2,y:.3,rx:500,ry:260,hue:215,speed:.0004},
     {x:.75,y:.2,rx:420,ry:200,hue:230,speed:.0006},
@@ -1254,7 +1308,11 @@ root.querySelector('#ri-chat').onclick=()=>setChat(true);
     {x:.85,y:.65,rx:380,ry:190,hue:210,speed:.0007},
   ];
   function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight}
-  function draw(){
+  function draw(now=performance.now()){
+    auroraRAF=0;
+    if(document.hidden)return;
+    if(previousFrame&&now-previousFrame<32){auroraRAF=requestAnimationFrame(draw);return}
+    previousFrame=now;
     ctx.clearRect(0,0,W,H);
     blobs.forEach((b,i)=>{
       const ox=Math.sin(t*b.speed*1000+i)*0.06;
@@ -1273,10 +1331,11 @@ root.querySelector('#ri-chat').onclick=()=>setChat(true);
       ctx.fill();
       ctx.restore();
     });
-    t++;
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(draw);
+    t+=2;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)auroraRAF=requestAnimationFrame(draw);
   }
   window.addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(auroraRAF);auroraRAF=0}else if(!auroraRAF){previousFrame=0;draw()}});
   resize();draw();
 })();
 
@@ -1298,9 +1357,10 @@ root.querySelector('#ri-chat').onclick=()=>setChat(true);
    CURSOR
 ══════════════════════════════════ */
 const cd=document.getElementById('cd'),cr=document.getElementById('cr');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px';spawnFlower(mx,my)});
-(function animR(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(animR)})();
+let mx=0,my=0,rx=0,ry=0,cursorRAF=0;
+const cursorMotion=matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+function animR(){cursorRAF=0;rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';if(cursorMotion.matches&&Math.hypot(mx-rx,my-ry)>.25)cursorRAF=requestAnimationFrame(animR)}
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px';if(cursorMotion.matches){spawnFlower(mx,my);if(!cursorRAF)cursorRAF=requestAnimationFrame(animR)}else{rx=mx;ry=my;cr.style.left=mx+'px';cr.style.top=my+'px'}},{passive:true});
 document.querySelectorAll('a,button,textarea').forEach(el=>{
   el.addEventListener('mouseenter',()=>{cr.style.width='46px';cr.style.height='46px';cr.style.borderColor='rgba(37,99,235,.7)';cd.style.opacity='0'});
   el.addEventListener('mouseleave',()=>{cr.style.width='32px';cr.style.height='32px';cr.style.borderColor='rgba(37,99,235,.4)';cd.style.opacity='1'});
@@ -1544,5 +1604,226 @@ function sendMsg(){
 })();
 </script>
 
+<script id="ri-project-demos">
+(() => {
+'use strict';
+const root=document.getElementById('projects');
+if(!root || !window.HTMLCanvasElement)return;
+const slides=[...root.querySelectorAll('.ri-slide')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const NAVY='#0b1b34',BLUE='#4f98ff',TEAL='#51e2c1',GOLD='#ffc977',PINK='#ff8898',WHITE='#ecf5ff',MUTED='#a0bcdf';
+const nfmt=n=>Math.round(n).toLocaleString('en-US');
+const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
+const ease=n=>1-Math.pow(1-clamp(n),3);
+const money=n=>'PKR '+nfmt(n);
+const stock=[{name:'A',qty:40,cost:800,age:92},{name:'B',qty:25,cost:1200,age:75},{name:'C',qty:55,cost:500,age:20}];
+const locked=stock.filter(x=>x.age>=60).reduce((s,x)=>s+x.qty*x.cost,0);
+const sampleSales=[{name:'A',qty:12,price:900,cost:500},{name:'B',qty:8,price:1250,cost:800},{name:'C',qty:15,price:400,cost:250}];
+const sales=sampleSales.reduce((n,x)=>n+x.qty*x.price,0),profit=sampleSales.reduce((n,x)=>n+x.qty*(x.price-x.cost),0);
+const food=[{name:'Cafe',visits:12,price:650},{name:'Pasta',visits:8,price:850},{name:'Dessert',visits:15,price:350}];
+const foodTotal=food.reduce((n,x)=>n+x.visits*x.price,0);
+const pts=[[1,2],[2,3],[3,5],[4,6],[5,7]];
+let slope=0,intercept=0;const fits=[];
+for(let i=0;i<=120;i++){
+ const error=pts.reduce((s,[x,y])=>s+(slope*x+intercept-y)**2,0)/pts.length;
+ fits.push({m:slope,b:intercept,loss:error});
+ let dm=0,db=0;pts.forEach(([x,y])=>{const e=slope*x+intercept-y;dm+=e*x;db+=e});
+ slope-=.035*2*dm/pts.length;intercept-=.035*2*db/pts.length;
+}
+const returnData=[100,104,101,108,106,112],ret=returnData.slice(1).map((v,i)=>v/returnData[i]-1);
+const mean=ret.reduce((a,b)=>a+b,0)/ret.length;
+const vol=Math.sqrt(ret.reduce((a,b)=>a+(b-mean)**2,0)/(ret.length-1));
+const pct=x=>(x*100).toFixed(2)+'%';
+const data=[
+ {title:'Inventory risk',approach:'Classify aged inventory, calculate quantity × unit cost, then compare recovery.',steps:[['Read inventory','Three illustrative SKUs with units, cost and stock age.'],['Identify slow stock','Flag stock aged 60 days or more.'],['Calculate trapped capital',money(locked)+' = 40 × 800 + 25 × 1,200.'],['Compare recovery','At 70% recovery, recover '+money(locked*.7)+'; remaining loss '+money(locked*.3)+'.']],out:money(locked)+' sample capital at risk.'},
+ {title:'Gradient descent',approach:'Fit a sample straight line using mean squared error and iterative gradient updates.',steps:[['Plot observations','Five example x–y pairs form a positive relationship.'],['Initialize a line','Start from slope 0, intercept 0.'],['Follow the gradient','Update both coefficients to minimize mean squared error.'],['Inspect the fit','The fitted example line is y = '+fits.at(-1).m.toFixed(2)+'x + '+fits.at(-1).b.toFixed(2)+'.']],out:'Example fitted line; MSE '+fits.at(-1).loss.toFixed(3)+'.'},
+ {title:'Virtual fitting workflow',approach:'Choose an available built-in model and a garment to preview a curated look.',steps:[['Browse garments','Sample jacket palette; choose a style.'],['Select a built-in model','Use the existing model-based fitting concept.'],['Preview the outfit','Illustrative garment transition on a stylized model.'],['Compare the look','Customer reviews the preview before deciding.']],out:'A model-based outfit preview; personal-photo try-on remains in development.'},
+ {title:'Shipment risk',approach:'Compare transport scenarios and convert sample spoilage into lost revenue.',steps:[['Pack fruit','Illustrative shipment: 1,000 kg at PKR 300/kg.'],['Move to port','Travel conditions affect the amount of saleable fruit.'],['Compare scenarios','At 5% vs 15% spoilage: 50 vs 150 kg lost.'],['Estimate lost revenue','Baseline '+money(50*300)+' vs delayed '+money(150*300)+'.']],out:'Example delay increases lost revenue by '+money(30000)+'.'},
+ {title:'Hand landmark tracking',approach:'Map example fingertip landmarks to a brush and smooth the recorded path.',steps:[['Detect landmarks','Illustrative fingertip coordinate sequence; no camera needed.'],['Track fingertip','Follow the changing fingertip position.'],['Smooth trajectory','Apply exponential smoothing to reduce jitter.'],['Draw and export','The resulting stroke can be saved as an image in the project.']],out:'Smoothed example stroke; camera access is not needed for this preview.'},
+ {title:'Restaurant sales analytics',approach:'Aggregate illustrative records by category, price and quantity to compare sample sales.',steps:[['Collect records','Sample cafe, pasta and dessert purchases.'],['Group categories','Group transactions and prices by venue type.'],['Calculate revenue','Multiply price × quantity and aggregate.'],['Compare categories','Sample total '+money(foodTotal)+'.']],out:'Example category comparison; not actual restaurant revenue.'},
+ {title:'Inventory analytics',approach:'Calculate sales and gross profit per product from example spreadsheet rows.',steps:[['Import a sheet','Three sample SKU rows with units, selling prices and unit costs.'],['Calculate sales','Revenue = units × selling price.'],['Calculate gross profit','Profit = units × (selling price − unit cost).'],['Summarize and export','Revenue '+money(sales)+'; gross profit '+money(profit)+'.']],out:'Sample gross margin '+(profit/sales*100).toFixed(1)+'%.'},
+ {title:'Banking research pipeline',approach:'Transform sample historical prices into returns and trailing volatility; illustrate graph research design.',steps:[['Collect price series','Example prices for a research workflow, not market data.'],['Compute returns','Return = current price / prior price − 1.'],['Measure volatility','Sample return standard deviation: '+pct(vol)+'.'],['Prepare graph features','Illustrative connected bank nodes; training and evaluation are pending.']],out:'Illustrative features only; no model performance is claimed.'},
+ {title:'Step-by-step algebra',approach:'Transform an equation using equal operations on both sides and verify the solution.',steps:[['Read the equation','Solve 2x + 6 = 18.'],['Isolate the term','Subtract 6 from both sides: 2x = 12.'],['Isolate the variable','Divide both sides by 2: x = 6.'],['Verify the solution','2 × 6 + 6 = 18.']],out:'The example solution is x = 6, verified by substitution.'},
+ {title:'Portfolio assistant',approach:'Illustrate intent matching, retrieval of portfolio facts and an answer with a relevant link.',steps:[['Read a question','Example: “Show me the ML project.”'],['Match the topic','Recognize ML and project-related keywords.'],['Retrieve known details','Locate the ML Lab project in the portfolio.'],['Return an answer','Suggest ML Lab with its existing project link.']],out:'Demonstrates a portfolio query; not a request to an external AI service.'},
+ {title:'Developer community',approach:'Connect students to workshop information, registration and learning resources.',steps:[['Discover a workshop','Visit the chapter’s events and session information.'],['Review details','Explore what a learning session covers.'],['Register interest','Show the event registration flow conceptually.'],['Access resources','Return to the chapter’s materials and updates.']],out:'Illustrative student workshop journey; no registration is submitted.'},
+ {title:'Event experience',approach:'Organize event information, access to registration, schedules and resources.',steps:[['Discover CODE MEET','Explore the Agentic AI event landing page.'],['Browse agenda','Review the sample session sequence.'],['Registration flow','Illustrative attendee registration step.'],['Explore resources','Return to learning material and event links.']],out:'Event navigation walkthrough; no registration is submitted.'},
+ {title:'Ordering workflow',approach:'Select menu items, calculate the basket total, and simulate a local order.',steps:[['Browse menu','Example: pasta PKR 650, dessert PKR 300.'],['Build a basket','Select two pasta servings and one dessert.'],['Calculate total','2 × 650 + 300 = '+money(1600)+'.'],['Save demo order','Illustrates browser-only order storage, not a real purchase.']],out:'Example basket: '+money(1600)+'; no order is sent.'},
+ {title:'Banking ledger',approach:'Apply sample deposit and withdrawal transactions and check the balance before debiting.',steps:[['Open sample account','Illustrative opening balance PKR 5,000.'],['Deposit funds','Add PKR 2,000 → PKR 7,000.'],['Withdraw funds','Subtract PKR 1,500 → PKR 5,500.'],['Validate balance','Reject PKR 8,000 withdrawal (insufficient sample funds).']],out:'Example closing balance: PKR 5,500; no real banking.'},
+ {title:'Campus information',approach:'Use shared navigation to connect faculty, courses, laboratories, gallery and contact pages.',steps:[['Open department home','Explore the main HTML site.'],['Choose information','Navigate to faculty or courses.'],['Explore laboratories','Move through the shared page structure.'],['Return or contact','Use the persistent navigation to find related pages.']],out:'Illustrative navigation from the department home to connected pages.'},
+ {title:'Responsive portfolio',approach:'Organize skills, education and projects within a responsive single-page structure.',steps:[['Structure content','Group profile, education, skills and project links.'],['Desktop view','Use available width for a wider layout.'],['Mobile reflow','Reorder content vertically for a narrow viewport.'],['Navigate a project','Link visitors to selected projects.']],out:'Responsive layout walkthrough; the earlier portfolio remains accessible through GitHub.'},
+ {title:'Arithmetic engine',approach:'Collect digits and operator input, calculate the result, then update the display.',steps:[['Enter the first number','Example input: 12.'],['Choose an operator','Select multiplication.'],['Enter the second number','Example input: 8.'],['Evaluate and display','12 × 8 = '+(12*8)+'.']],out:'Example calculation returns 96.'}
+];
+if(data.length!==slides.length)return;
+const shell=document.createElement('div');shell.className='ri-demo-shell';shell.innerHTML=
+ '<div class="ri-demo-bar"><strong>Interactive demo · sample data</strong><button type="button" class="ri-demo-view" aria-pressed="false">Original visual</button></div>'+
+ '<div class="ri-demo-area"><canvas class="ri-demo-canvas" width="720" height="410" role="img"></canvas><div class="ri-demo-caption"><b></b><span></span></div></div>'+
+ '<div class="ri-demo-controls"><button type="button" class="ri-demo-play">Pause</button><button type="button" class="ri-demo-step" aria-label="Next demonstration step">Next step</button><input type="range" min="0" max="100" value="0" step="1" aria-label="Demonstration timeline"><small>1 / 4</small></div>';
+const canvas=shell.querySelector('canvas'),g=canvas.getContext('2d',{alpha:false});
+if(!g)return;
+const play=shell.querySelector('.ri-demo-play'),next=shell.querySelector('.ri-demo-step'),seek=shell.querySelector('input'),mode=shell.querySelector('.ri-demo-view'),stepCount=shell.querySelector('small'),caption=shell.querySelector('.ri-demo-caption');
+let idx=-1,progress=0,playing=!reduce.matches,original=false,visible=false,frame=0,last=0,activeStep=-1,currentPic=null,lift=1,renderTime=0;
+const duration=12000;
+function path(points,fill,stroke,width=1){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}}
+function line(points,color=BLUE,width=2,dash=[]){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.stroke();g.setLineDash([])}
+function rounded(x,y,w,h,r=10,fill=NAVY,stroke){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else{r=Math.min(r,w/2,h/2);g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke()}}
+function label(x,y,t,c=WHITE,size=18,align='left',weight=600){g.font=weight+' '+size+'px system-ui, sans-serif';g.textAlign=align;g.textBaseline='middle';g.fillStyle=c;g.fillText(String(t),x,y)}
+function dot(x,y,r=4,color=TEAL){g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fillStyle=color;g.fill()}
+function p(x,y,z=0){return [360+(x-y)*33,178+(x+y-7)*17-z*34]}
+const palettes={blue:['#70afff','#2c5faa','#18437d'],teal:['#7af2d6','#219b91','#176b78'],gold:['#ffd48b','#b58146','#815b45'],pink:['#ffa6aa','#b14e72','#743b61'],slate:['#b6d1f4','#41648c','#2d476d']};
+function block(x,y,w,d,h,color='blue',z=0){
+ const [top,a,b]=palettes[color]||palettes.blue;
+ h*=lift;
+ const A=p(x,y,z),B=p(x+w,y,z),C=p(x+w,y+d,z),D=p(x,y+d,z);
+ const E=p(x,y,z+h),F=p(x+w,y,z+h),H=p(x+w,y+d,z+h),I=p(x,y+d,z+h);
+ path([A,B,F,E],b,'#13345a55');path([B,C,H,F],a,'#12294a66');path([C,D,I,H],b,'#12294a80');path([E,F,H,I],top,'#d4ecff55');
+}
+function floor(){
+ const a=p(0,0),b=p(8,0),c=p(8,8),d=p(0,8);g.save();g.shadowColor='#0009';g.shadowBlur=24;g.shadowOffsetY=15;path([a,b,c,d],'#14375a','#406f9e');g.restore();
+ path([b,c,p(8,8,-.19),p(8,0,-.19)],'#102540');path([c,d,p(0,8,-.19),p(8,8,-.19)],'#0e263f');
+ for(let i=1;i<8;i++){line([p(i,0),p(i,8)],'#528cc133',1);line([p(0,i),p(8,i)],'#528cc133',1)}
+}
+function boxLabel(x,y,z,t,col=WHITE){const [a,b]=p(x,y,z*lift);rounded(a-36,b-30,72,25,6,'#0b1e38e8','#5279a1');label(a,b-17,t,col,13,'center',700)}
+function tile(x,y,w,h,title,value,c=TEAL){rounded(x,y,w,h,12,'#0e2442e8','#42698a');label(x+13,y+17,title,MUTED,13);g.font='750 20px system-ui, sans-serif';const size=Math.min(20,20*(w-26)/Math.max(1,g.measureText(String(value)).width));label(x+13,y+h-17,value,c,size,'left',750)}
+function arrow(a,b,q=1,c=TEAL){line([a,b],'#4576a777',2,[5,5]);const x=a[0]+(b[0]-a[0])*q,y=a[1]+(b[1]-a[1])*q;dot(x,y,5,c);const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);path([b,[b[0]-11*Math.cos(ang-.45),b[1]-11*Math.sin(ang-.45)],[b[0]-11*Math.cos(ang+.45),b[1]-11*Math.sin(ang+.45)]],c)}
+function panel(x,y,w,h,title,rows,phase=3,accent=TEAL){
+ rounded(x,y,w,h,12,'#102644f1','#4b7caf');rounded(x+1,y+1,w-2,29,10,'#1e4270');label(x+13,y+15,title,WHITE,15);
+ rows.forEach((row,i)=>{const yy=y+44+i*27; if(yy>y+h-10)return; const on=i<=phase;dot(x+15,yy,4,on?accent:'#45617e');label(x+26,yy,row,on?WHITE:MUTED,14,'left',on?650:400)})
+}
+function bars(values,labels,phase,accent='teal',scale=2.6){values.forEach((v,i)=>{const h=Math.max(.12,v/Math.max(...values)*scale);block(1+i*2,3,1.25,1.8,h*(phase>=1?1:.25),i===phase-1?'gold':accent);boxLabel(1.6+i*2,3.8,h*(phase>=1?1:.25),labels[i])})}
+function graph(x,y,w,h,values,pctLine=1,col=TEAL){
+ rounded(x,y,w,h,10,'#0c213c','#456c96');const max=Math.max(...values),min=Math.min(...values);
+ for(let i=1;i<5;i++)line([[x+13,y+i*h/5],[x+w-13,y+i*h/5]],'#3b638849',1);
+ const pts=values.map((v,i)=>[x+19+i*(w-38)/(values.length-1),y+h-15-(v-min)/(max-min||1)*(h-34)]);
+ const count=Math.min(pts.length,Math.max(2,Math.ceil(pctLine*pts.length)));line(pts.slice(0,count),col,3);pts.slice(0,count).forEach(a=>dot(...a,4,col))
+}
+function node(x,y,txt,on=true){dot(x,y,24,on?'#225b92':'#18304f');g.beginPath();g.arc(x,y,24,0,Math.PI*2);g.strokeStyle=on?TEAL:'#57789d';g.lineWidth=2;g.stroke();label(x,y,txt,WHITE,13,'center',700)}
+function workflow(names,phase,q,colors=['blue','teal','gold','slate']){
+ floor();const pos=[[1,1],[4.9,1],[4.9,5],[1,5]];
+ pos.forEach(([x,y],i)=>{block(x,y,1.8,1.8,.25+(i<=phase?.52:0),i<=phase?colors[i]: 'slate');boxLabel(x+.9,y+.8,.25+(i<=phase?.52:0),names[i],i<=phase?WHITE:MUTED)});
+ for(let i=0;i<3;i++)arrow(p(pos[i][0]+.9,pos[i][1]+.9,.08),p(pos[i+1][0]+.9,pos[i+1][1]+.9,.08),phase>i?1:phase===i?q:0,phase>i?TEAL:MUTED);
+}
+function scene(id,s,q,t){
+ switch(id){
+ case 0:{
+  floor();stock.forEach((r,i)=>{const h=r.qty/24;block(1+i*2,3.25,1.45,1.65,h,s>=1&&r.age>=60?'pink':'blue');boxLabel(1.7+i*2,4,h,r.name+' '+r.age+'d')});
+  tile(15,48,170,67,'Inventory value',money(stock.reduce((a,b)=>a+b.qty*b.cost,0)),WHITE);
+  if(s>=1)tile(535,48,170,67,'Slow stock',s>=2?money(locked):'2 / 3 SKUs',GOLD);
+  if(s===3)tile(510,306,195,67,'70% recovered',money(locked*.7),TEAL);
+  break}
+ case 1:{
+  floor();block(1,1,5.9,4.6,.12,'slate');rounded(132,56,456,258,13,'#0c213c','#5a89b4');const X=x=>165+x*72,Y=y=>290-y*26;
+  for(let x=1;x<=5;x++)line([[X(x),77],[X(x),290]],'#7197c329',1);
+  for(let y=1;y<=7;y++)line([[165,Y(y)],[576,Y(y)]],'#7197c329',1);
+  line([[165,290],[568,290]],MUTED,1.3);line([[165,290],[165,78]],MUTED,1.3);label(572,294,'x',MUTED,13);label(157,71,'y',MUTED,13);for(let k=1;k<=5;k++)label(X(k),301,k,MUTED,11,'center');for(let k=2;k<=6;k+=2)label(155,Y(k),k,MUTED,11,'right');pts.forEach(([x,y])=>dot(X(x),Y(y),6,TEAL));
+  const fit=fits[s<2?0:s===2?Math.floor(ease(q)*119):120];if(s>=1){line([[X(0),Y(fit.b)],[X(5.4),Y(5.4*fit.m+fit.b)]],GOLD,3);}
+  tile(16,329,205,65,'Mean squared error',s===0?'—':fit.loss.toFixed(3),GOLD);tile(499,329,205,65,'Slope',s===0?'—':fit.m.toFixed(2),TEAL);break}
+ case 2:{
+  floor();block(2.3,2.35,3.5,3.5,.22,'slate');const cx=360,cy=150;
+  // Stylized built-in model, not a claim of real photo synthesis.
+  rounded(233,52,252,288,22,'#122a46d9','#4c83a9');
+  dot(cx,cy-59,27,'#e1ad91');rounded(cx-22,cy-85,44,14,7,'#392c4a');
+  path([[cx-21,cy-31],[cx+21,cy-31],[cx+58,cy+2],[cx+40,cy+47],[cx+24,cy+26],[cx+28,cy+91],[cx-28,cy+91],[cx-24,cy+26],[cx-40,cy+47],[cx-58,cy+2]],s<2?'#6386ac':s===2?'#996cff':'#3169cc','#dae9ff',2);
+  path([[cx-27,cy+91],[cx-1,cy+91],[cx-6,cy+164],[cx-30,cy+164]],'#c0d5e7');path([[cx+1,cy+91],[cx+27,cy+91],[cx+30,cy+164],[cx+6,cy+164]],'#c0d5e7');
+  ['#86b4e7','#996cff','#3169cc'].forEach((c,i)=>{rounded(33,115+i*68,75,49,9,c,i===(s>=2?s-1:0)?GOLD:'#9dc1ef');label(70,175+i*68,['Classic','Violet','Blue'][i],WHITE,12,'center')});
+  tile(513,102,190,68,'Fitting mode','Built-in model',WHITE);tile(513,235,190,68,'Preview',s<2?'Choose style':'Outfit selected',TEAL);break}
+ case 3:{
+  floor();const stops=[[.8,1.1],[4.95,1.1],[5.1,5.15]];
+  stops.forEach(([x,y],i)=>{block(x,y,1.9,1.8,i===1?.9:.5,['teal','blue','gold'][i]);boxLabel(x+.9,y+.8,i===1?.9:.5,['Farm','Port','Market'][i])});
+  const seg=Math.min(1,Math.max(0,s-1)),a=stops[seg],b=stops[seg+1],v=s===0?0:s===3?1:q;arrow(p(a[0]+.9,a[1]+.9),p(b[0]+.9,b[1]+.9),v);
+  block(a[0]+.9+(b[0]-a[0])*v,a[1]-.45+(b[1]-a[1])*v,.7,.9,.45,'pink',.85);
+  tile(12,48,179,67,'Shipment','1,000 kg',WHITE);if(s>=2)tile(520,48,185,67,'Spoilage',s===2?'5% → 15%':'150 kg lost',PINK);if(s===3)tile(14,323,214,65,'Delayed loss',money(45000),GOLD);break}
+ case 4:{
+  floor();rounded(139,45,442,292,15,'#e5f0ff','#7d9dcc');const pts2=Array.from({length:70},(_,i)=>{let u=i/69;return [180+365*u,195+64*Math.sin(u*Math.PI*2)+15*Math.sin(u*90)]});let sm=[];pts2.forEach((v,i)=>sm.push(i?sm[i-1].map((n,k)=>.72*n+.28*v[k]):v));const count=s===0?1:s===1?Math.max(2,Math.floor(q*70)):70;
+  if(s>=1)line(pts2.slice(0,count),'#e97789',2,[3,4]);if(s>=2)line(sm,'#2769d9',4);
+  const pos=pts2[Math.min(69,count-1)];dot(...pos,9,'#1d75ca');if(s<=1){for(let i=0;i<5;i++){const dest=[pos[0]-40+i*14,pos[1]+35+i%2*5];line([pos,dest],'#4176a7',2);dot(...dest,5,'#49a9a7')}}
+  tile(12,345,200,52,'Landmarks','Sample path',WHITE);tile(501,345,207,52,'Stroke',s<2?'Tracking':'Smoothed',TEAL);break}
+ case 5:{
+  floor();bars(food.map(x=>x.visits*x.price),food.map(x=>x.name),s,'gold');tile(12,49,192,66,'Example records','35 purchases',WHITE);if(s>=2)tile(507,49,198,66,'Total sample sales',money(foodTotal),TEAL);break}
+ case 6:{
+  floor();bars(sampleSales.map(x=>s<2?x.qty*x.price:x.qty*(x.price-x.cost)),sampleSales.map(x=>'SKU '+x.name),s,'teal');tile(12,45,196,70,'Revenue',s>=1?money(sales):'3 SKU rows',WHITE);if(s>=2)tile(508,45,198,70,'Gross profit',money(profit),TEAL);if(s===3)tile(504,324,202,64,'Gross margin',(profit/sales*100).toFixed(1)+'%',GOLD);break}
+ case 7:{
+  floor();if(s<3){graph(145,52,430,240,s===0?returnData:ret,s===0?.35+.65*q:1,s===2?GOLD:TEAL);tile(14,326,213,65,s===0?'Sample price series':'Mean return',s===0?'6 prices':pct(mean),WHITE);if(s>=2)tile(490,326,214,65,'Return volatility',pct(vol),GOLD)}
+  else{const pts3=Array.from({length:10},(_,i)=>[360+180*Math.cos(i*Math.PI/5),190+112*Math.sin(i*Math.PI/5)]);pts3.forEach((v,i)=>{line([v,pts3[(i+2)%10]],'#5d9ee478',2);line([v,[360,190]],'#5d9ee44d',1)});pts3.forEach((v,i)=>node(...v,'B'+(i+1)));node(360,190,'GNN');tile(235,335,250,60,'Research status','Training pending',GOLD)}
+  break}
+ case 8:{
+  floor();block(2.2,2.2,3.4,3.4,.32,'blue');rounded(102,79,516,210,18,'#0e2544','#5c9bd6');
+  const eq=['2x + 6 = 18','2x = 18 − 6','x = 12 ÷ 2','2 × 6 + 6 = 18'][s];label(360,178,eq,WHITE,44,'center',750);label(360,236,['Original equation','Subtract 6','Divide by 2','Verified · x = 6'][s],TEAL,22,'center');
+  break}
+ case 9:{
+  workflow(['Query','Match','Find','Reply'],s,q);panel(12,45,240,112,'Visitor',['Show the ML project','Topic: machine learning'],s===0?0:1);if(s>=2)panel(464,48,244,112,'Omni-Agent',['ML Lab located','Open ML Lab'],s-2);break}
+ case 10:workflow(['Home','Session','Register','Learn'],s,q);panel(12,40,183,115,'AI Baithak',['Session details','Workshop access','Learning resources'],s);break;
+ case 11:workflow(['Event','Agenda','Register','Resources'],s,q,['blue','gold','teal','slate']);panel(526,37,181,115,'CODE MEET',['Agentic AI session','Event information','Learning links'],s);break;
+ case 12:{
+  workflow(['Menu','Basket','Total','Save'],s,q,['gold','teal','blue','slate']);panel(12,45,190,116,'Sample basket',['2 × pasta · 650','1 × dessert · 300'],s);if(s>=2)tile(511,65,195,67,'Order total',money(1600),TEAL);break}
+ case 13:{
+  floor();bars([5000,7000,5500],['Open','Deposit','Withdraw'],s,'teal');tile(10,45,197,70,'Sample balance',money([5000,7000,5500,5500][s]),WHITE);if(s===3)tile(502,45,204,70,'8,000 withdrawal','Rejected',PINK);break}
+ case 14:{
+  workflow(['Home','Faculty','Labs','Contact'],s,q);panel(12,40,181,115,'CASPAM pages',['Faculty & courses','Laboratories','Gallery & contact'],s);break}
+ case 15:{
+  floor();block(1,1,5.7,4.6,.16,'blue');const screens=s<2?[[120,60,480,266]]:s===2?[[42,96,395,211],[478,68,155,276]]:[[132,76,456,250]];
+  screens.forEach(([x,y,w,h])=>{rounded(x,y,w,h,13,'#d9eaff','#8eb6eb');rounded(x+7,y+7,w-14,24,6,'#154a93');label(x+15,y+19,'Portfolio',WHITE,12);rounded(x+12,y+43,w-24,h*.25,7,'#84a9d9');if(w>200){rounded(x+12,y+57+h*.25,w*.44,h*.27,6,'#6a94cf');rounded(x+18+w*.44,y+57+h*.25,w*.44,h*.27,6,'#416eb5')}else{rounded(x+12,y+59+h*.25,w-24,h*.2,6,'#4976b4');rounded(x+12,y+69+h*.45,w-24,h*.19,6,'#8aace1')}});
+  if(s===3)tile(496,333,210,60,'Navigation','Project link',TEAL);break}
+ case 16:{
+  floor();rounded(222,44,276,326,18,'#193b61','#77a5ce');rounded(243,64,234,73,12,'#071a2b','#5378a3');
+  label(463,101,['12','12 ×','12 × 8','96'][s],WHITE,35,'right',750);
+  ['7','8','9','×','4','5','6','−','1','2','3','+','0','.','C','='].forEach((k,i)=>{const x=243+i%4*59,y=152+Math.floor(i/4)*49;const active=(s===0&&k==='2')||(s===1&&k==='×')||(s===2&&k==='8')||(s===3&&k==='=');rounded(x,y,51,41,7,active?TEAL:'#2a507e','#7195b6');label(x+25.5,y+21,k,active?NAVY:WHITE,20,'center')});
+  if(s===3)tile(518,200,183,67,'Result','96',TEAL);break}
+ }
+}
+function render(){
+ if(idx<0)return;
+ const st=Math.min(3,Math.floor(progress*4)),q=progress>=1?1:progress*4-st;
+ g.clearRect(0,0,720,410);const bg=g.createLinearGradient(0,0,720,410);bg.addColorStop(0,'#173b60');bg.addColorStop(.6,'#0b203b');bg.addColorStop(1,'#061225');g.fillStyle=bg;g.fillRect(0,0,720,410);
+ const glow=g.createRadialGradient(360,190,20,360,190,315);glow.addColorStop(0,'#4e89bc2b');glow.addColorStop(1,'#0000');g.fillStyle=glow;g.fillRect(0,0,720,410);
+ for(let x=18;x<720;x+=35)for(let y=18;y<410;y+=35)dot(x,y,.75,'#b0d1fe27');
+ // Short cinematic camera move at the beginning and a staged reveal.
+ const cam=reduce.matches?1:.974+.026*ease(Math.min(1,progress*8));lift=reduce.matches?1:.83+.17*ease(q);g.save();g.translate(360+(reduce.matches?0:Math.sin(progress*Math.PI*2)*5),205);g.scale(cam,cam);g.translate(-360,-205);scene(idx,st,q,progress);g.restore();
+ label(16,22,data[idx].title,WHITE,18,'left',750);label(704,22,'ILLUSTRATIVE',MUTED,11,'right',650);
+ for(let i=0;i<4;i++){rounded(283+i*41,401,34,4,2,i<=st?TEAL:'#3d5a78')}
+ if(activeStep!==st){activeStep=st;caption.querySelector('b').textContent=data[idx].steps[st][0];caption.querySelector('span').textContent=data[idx].steps[st][1];stepCount.textContent=(st+1)+' / 4';canvas.setAttribute('aria-label',data[idx].title+': '+data[idx].steps[st].join('. '))}
+ seek.value=Math.round(progress*100);
+ play.textContent=playing?'Pause':progress>=1?'Replay':'Play';
+ play.setAttribute('aria-label',playing?'Pause demonstration':progress>=1?'Replay demonstration':'Play demonstration');
+}
+function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0}
+function canRun(){return playing&&!original&&visible&&!document.hidden&&!document.getElementById('ri-intro')&&!reduce.matches&&progress<1}
+function loop(time){frame=0;if(!canRun()){last=0;return}if(last)progress=clamp(progress+Math.min(time-last,100)/duration);last=time;if(progress>=1)playing=false;if(time-renderTime>=32||progress>=1){render();renderTime=time}if(canRun())frame=requestAnimationFrame(loop);else last=0}
+function sync(){stop();if(canRun())frame=requestAnimationFrame(loop)}
+function setMode(on){original=on;currentPic?.classList.toggle('ri-show-original',on);mode.textContent=on?'Interactive demo':'Original visual';mode.setAttribute('aria-pressed',String(on));sync()}
+function select(){
+ const newIdx=slides.findIndex(sl=>!sl.hidden);if(newIdx<0||newIdx===idx)return;
+ stop();if(currentPic)currentPic.classList.remove('ri-demo-ready','ri-show-original');
+ idx=newIdx;currentPic=slides[idx].querySelector('.ri-picture');currentPic.append(shell);currentPic.classList.add('ri-demo-ready');activeStep=-1;progress=reduce.matches?1:0;playing=!reduce.matches;setMode(false);render();
+ if(!reduce.matches&&shell.animate)shell.animate([{opacity:.45,transform:'scale(.975)'},{opacity:1,transform:'none'}],{duration:430,easing:'cubic-bezier(.18,.82,.22,1)'});
+ sync()
+}
+play.onclick=()=>{if(reduce.matches){progress=progress>=1?0:Math.min(1,(Math.floor(progress*4)+1)/4);playing=false;render();return}if(progress>=1){progress=0;playing=true}else playing=!playing;render();sync()};
+next.onclick=()=>{playing=false;progress=progress>=1?0:Math.min(1,Math.floor(progress*4+.0001)/4+.25);render();sync()};
+seek.oninput=()=>{playing=false;progress=Number(seek.value)/100;render();sync()};
+mode.onclick=()=>setMode(!original);
+shell.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')e.stopPropagation()});
+shell.querySelector('.ri-demo-controls').addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+shell.querySelector('.ri-demo-controls').addEventListener('touchend',e=>e.stopPropagation(),{passive:true});
+shell.addEventListener('pointermove',e=>{if(e.target.closest('button,input'))e.stopPropagation()},{passive:true});
+slides.forEach((slide,i)=>{
+ const details=document.createElement('details');details.className='ri-study';
+ const sum=document.createElement('summary');sum.textContent='How it works';details.append(sum);
+ const dl=document.createElement('dl');[['Method',data[i].approach],['Demo outcome',data[i].out]].forEach(([name,value])=>{const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;row.append(dt,dd);dl.append(row)});details.append(dl);slide.querySelector('.ri-story').append(details);
+});
+new MutationObserver(select).observe(root.querySelector('.ri-stage'),{subtree:true,attributes:true,attributeFilter:['hidden']});
+if(window.IntersectionObserver){const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.12});io.observe(root.querySelector('.ri-stage'))}else visible=true;
+new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.id==='ri-intro')))sync()}).observe(document.body,{childList:true});
+document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',()=>{if(reduce.matches){playing=false;progress=1;render()}sync()});
+select();
+// Mobile-only accessible disclosure. Wide-screen nav preserves every link and its original design.
+const nav=document.querySelector('nav'),links=nav.querySelector('.nav-links');links.id='ri-navigation-links';
+const menu=document.createElement('button');menu.type='button';menu.className='ri-mobile-menu';menu.textContent='☰ Menu';menu.setAttribute('aria-controls',links.id);menu.setAttribute('aria-expanded','false');nav.append(menu);nav.classList.add('ri-mobile-ready');
+function menuSet(open){nav.classList.toggle('ri-menu-open',open);menu.textContent=open?'✕ Close':'☰ Menu';menu.setAttribute('aria-expanded',String(open))}
+menu.onclick=()=>menuSet(!nav.classList.contains('ri-menu-open'));
+links.addEventListener('click',e=>{if(e.target.closest('a'))menuSet(false)});
+nav.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('ri-menu-open')){menuSet(false);menu.focus()}});
+})();
+
+</script>
 </body>
 </html>
