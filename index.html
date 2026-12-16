@@ -724,6 +724,54 @@ body .ri-orbit:not(.ri-globe){mask-image:linear-gradient(90deg,black 5%,#0003 48
 #achievements .achievement-visual[data-missing] img,#achievements .achievement-visual[data-missing] span{display:none}
 #achievements .achievement-visual:focus-visible{outline-offset:3px}
 </style>
+
+<style id="ri-cinematic-3d">
+/* Real photographs and existing content stay above the decorative 3D layers. */
+#hero .ri-portrait .ri-iso-scene{
+ position:absolute;z-index:-2;inset:auto -5% -10% auto;width:55%;aspect-ratio:1;
+ pointer-events:none;perspective:860px;opacity:.82;
+}
+.ri-iso-stack{position:absolute;inset:0;transform-style:preserve-3d;
+ transform:rotateX(57deg) rotateZ(-39deg);animation:ri-iso-float 7s ease-in-out infinite}
+.ri-iso-stack i{display:block;position:absolute;inset:8%;border-radius:15%;
+ border:1px solid #79afffa0;transform:translateZ(var(--level));
+ background:linear-gradient(135deg,#4388ff35,#add2ff07);
+ box-shadow:0 5px 0 #2460d62b,0 6px 0 #8bb6ff80,0 16px 30px #143f9526}
+.ri-iso-stack i:nth-child(1){--level:0px}
+.ri-iso-stack i:nth-child(2){--level:20px}
+.ri-iso-stack i:nth-child(3){--level:42px;background:
+ repeating-linear-gradient(0deg,#78a9ff33 0 1px,transparent 1px 14px),
+ repeating-linear-gradient(90deg,#78a9ff33 0 1px,transparent 1px 14px),
+ linear-gradient(140deg,#86b5ff4d,#5e9cfe12)}
+@keyframes ri-iso-float{
+ 0%,100%{transform:rotateX(57deg) rotateZ(-39deg) translateZ(0)}
+ 50%{transform:rotateX(57deg) rotateZ(-39deg) translateZ(11px)}
+}
+#projects .ri-stage.ri-depth,#artifacts .ri-depth,#achievements .ri-depth{
+ --ri-rx:0deg;--ri-ry:0deg;--ri-lx:50%;--ri-ly:50%;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;
+}
+.ri-depth{position:relative}
+.ri-depth .ri-3d-shine{position:absolute;inset:0;z-index:5;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(ellipse at var(--ri-lx) var(--ri-ly),#91bbff32,transparent 58%);
+ opacity:0;transition:opacity .24s;mix-blend-mode:screen}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #projects .ri-stage.ri-depth.ri-tilting,#achievements .content-card.ri-depth.ri-tilting,#artifacts .content-card.ri-depth.ri-tilting{
+  transform:perspective(1100px) rotateX(var(--ri-rx)) rotateY(var(--ri-ry)) translateY(-5px);
+  box-shadow:0 28px 45px -25px #103b9790,0 10px 22px -16px #427fff87;
+  border-color:#5f9bff7a;z-index:2
+ }
+ .ri-depth.ri-tilting .ri-3d-shine{opacity:1}
+ #achievements .ri-depth .achievement-visual{transform:translateZ(0);transition:transform .35s ease,box-shadow .35s ease}
+ #achievements .ri-depth.ri-tilting .achievement-visual{transform:scale(1.012);box-shadow:0 9px 20px #153c8533}
+}
+@media(max-width:800px){#hero .ri-portrait .ri-iso-scene{width:48%;right:-3%;bottom:-8%;opacity:.56}}
+@media(prefers-reduced-motion:reduce){
+ #hero .ri-portrait .ri-iso-scene{display:none}
+ #projects .ri-stage.ri-depth,#achievements .ri-depth,#artifacts .ri-depth{transition:none;transform:none!important}
+}
+</style>
+
 </head>
 <body>
 <style>
@@ -784,11 +832,8 @@ html:has(#ri-intro[open]){overflow:hidden}
     video.src = 'ri-flip.mp4?v=grip2';
     video.play().catch(finish);
   }
-  const key='ri-intro-seen';
-  const navigation=performance.getEntriesByType('navigation')[0]?.type;
-  let seen=navigation==='reload'||navigation==='back_forward';
-  try{seen=seen||sessionStorage.getItem(key)==='1';sessionStorage.setItem(key,'1')}catch{}
-  if(!seen&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)playOpening();
+  // Play the original laptop-flip on every page load or refresh, including deep links.
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)playOpening();
   document.addEventListener('DOMContentLoaded',()=>document.getElementById('ri-replay')?.addEventListener('click',playOpening),{once:true});
   window.addEventListener('pagehide',()=>{const d=document.getElementById('ri-intro');if(d){d.querySelector('video').pause();d.close();d.remove()}});
 })();
@@ -852,6 +897,7 @@ document.querySelectorAll('.ri-orbit div').forEach((shape, index) => {
     <button type="button" id="ri-replay">▶ Replay intro</button>
   </div>
   <div class="ri-portrait">
+    <div class="ri-iso-scene" aria-hidden="true"><div class="ri-iso-stack"><i></i><i></i><i></i></div></div>
     <svg class="ri-band" viewBox="0 0 800 520" aria-hidden="true">
       <defs><linearGradient id="ri-silk" x1="0" x2="1" y1=".3" y2=".65"><stop stop-color="#2563eb" stop-opacity="0"/><stop offset=".16" stop-color="#88b6ff"/><stop offset=".34" stop-color="#194dc4"/><stop offset=".66" stop-color="#102f82"/><stop offset=".84" stop-color="#528dff"/><stop offset="1" stop-color="#cde5ff"/></linearGradient></defs>
       <path d="M0 335 C215 490 510 -15 800 107 L800 192 C548 58 227 542 0 353Z" fill="url(#ri-silk)"/>
@@ -1073,25 +1119,25 @@ root.querySelector('#ri-chat').onclick=()=>setChat(true);
     </article>
     <article class="content-card" data-topic="Design">
       <div class="achievement-year">2026–2027 &amp; 2025–2026</div>
-      <a style="--tone:#392597;--light:#db4273" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-desk-with-a-keyboard-pencils-and-various-color-samples-8dgFq8Vbelo" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Andy Brown on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>ZDS + ZBDS</b><small>Graphic design</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1667489023368-ae581baa5df5?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1716471330463-f475b00f0506?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Graphic designer’s desk with color swatches, pencils and a keyboard; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#392597;--light:#db4273" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-desk-with-a-keyboard-pencils-and-various-color-samples-8dgFq8Vbelo" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Andy Brown on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>ZDS + ZBDS</b><small>Graphic design</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1667489023368-ae581baa5df5?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1716471330463-f475b00f0506?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: Graphic designer’s desk with color swatches, pencils and a keyboard; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Graphic Designer — ZDS &amp; ZBDS</h3>
       <p>Served as Graphic Designer for the Zakariyan Debating Society and Zakariyan Blood Donating Society across the 2025–2026 and 2026–2027 terms.</p>
     </article>
     <article class="content-card" data-topic="Internship">
       <div class="achievement-year">2026</div>
-      <a style="--tone:#8b153e;--light:#de5738" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/looking-up-at-the-side-of-a-tall-building-g6yEpOJ7M7k" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Markus Spiske on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>Alfalah</b><small>Corporate banking</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1636885871145-6682ab924845?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Modern banking and finance district office building; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#8b153e;--light:#de5738" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/looking-up-at-the-side-of-a-tall-building-g6yEpOJ7M7k" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Markus Spiske on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>Alfalah</b><small>Corporate banking</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1636885871145-6682ab924845?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: Modern banking and finance district office building; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Internship — Bank Alfalah Corporate Branch</h3>
       <p>Completed an internship at Bank Alfalah's Corporate Branch in 2026.</p>
     </article>
     <article class="content-card" data-topic="Events">
       <div class="achievement-year">2026</div>
-      <a style="--tone:#144296;--light:#15856d" class="achievement-visual achievement-visual--photo" href="https://zgdccaspamchapter.vercel.app/" target="_blank" rel="noopener"><div class="ri-cover" aria-hidden="true"><b>AI Baithak</b><small>Session 02</small></div><img width="960" height="540" data-backup="previews/zgdc.webp" src="https://zgdccaspamchapter.vercel.app/assets/session_photo-ZmQ7oXyP.jpg" loading="eager" fetchpriority="low" decoding="async" alt="AI Baithak workshop at CASPAM, from the chapter website"><span>AI Baithak · Chapter photo</span></a>
+      <a style="--tone:#144296;--light:#15856d" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/six-colleagues-collaborating-around-a-conference-table-with-laptops-RdEFWm0N84o" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Ngital on Unsplash (not a photograph of the actual event)"><div class="ri-cover" aria-hidden="true"><b>AI Baithak</b><small>Session 02</small></div><img width="960" height="540" data-backup="previews/zgdc.webp" src="https://images.unsplash.com/photo-1781246212288-7fa538344718?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" loading="eager" fetchpriority="low" decoding="async" alt="Related photograph: colleagues collaborating on laptops around a conference table; not a photo of the actual event"><span>Related photo · Unsplash ↗</span></a>
       <h3>AI Baithak — Session 2</h3>
       <p>Contributed to AI Baithak Session 2, supporting student engagement and technology-focused activities.</p>
     </article>
     <article class="content-card" data-topic="Leadership">
       <div class="achievement-year">2025–2026</div>
-      <a style="--tone:#24307e;--light:#9c5395" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-group-of-people-sitting-around-a-conference-table-TcvZEb8cSJI" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Musemind UX Agency on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>ZDS</b><small>General secretary</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1521737711867-e3b97375f902?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1716703435453-a7733d600d68?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Team discussing plans around a meeting table; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#24307e;--light:#9c5395" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-group-of-people-sitting-around-a-conference-table-TcvZEb8cSJI" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Musemind UX Agency on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>ZDS</b><small>General secretary</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1521737711867-e3b97375f902?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1716703435453-a7733d600d68?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: Team discussing plans around a meeting table; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>General Secretary — Zakariyan Debating Society</h3>
       <p>Served as General Secretary, contributing to society coordination, communication, and student activities.</p>
     </article>
@@ -1104,19 +1150,19 @@ root.querySelector('#ri-chat').onclick=()=>setChat(true);
     </article>
     <article class="content-card" data-topic="Events">
       <div class="achievement-year">2025</div>
-      <a style="--tone:#104476;--light:#3787ad" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/RfiBK6Y_upQ" target="_blank" rel="noopener"><div class="ri-cover" aria-hidden="true"><b>CODE MEET</b><small>Speaker</small></div><img width="960" height="540" data-backup="previews/code-meet.webp" src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Illustrative photograph of a speaker addressing an auditorium" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#104476;--light:#3787ad" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/RfiBK6Y_upQ" target="_blank" rel="noopener"><div class="ri-cover" aria-hidden="true"><b>CODE MEET</b><small>Speaker</small></div><img width="960" height="540" data-backup="previews/code-meet.webp" src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: a speaker addressing an auditorium; not a photo of CODE MEET 2025" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Speaker — CODE MEET 2025</h3>
       <p>Spoke at CODE MEET 2025, sharing ideas and engaging with the student technology community.</p>
     </article>
     <article class="content-card" data-topic="Events">
       <div class="achievement-year">Campus event</div>
-      <a style="--tone:#47277d;--light:#ac4670" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-modern-podium-with-a-microphone-on-a-stage-bWRX_obQAl8" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Wesley Tingey on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>Andaz-e-Bayan</b><small>Event host</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1720749252258-3c4002253c96?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1764874299006-bf4266427ec9?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: Stage podium and microphone ready for a public-speaking event; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#47277d;--light:#ac4670" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/a-modern-podium-with-a-microphone-on-a-stage-bWRX_obQAl8" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Wesley Tingey on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>Andaz-e-Bayan</b><small>Event host</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1720749252258-3c4002253c96?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1764874299006-bf4266427ec9?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: Stage podium and microphone ready for a public-speaking event; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Host — Andaz-e-Bayan Aur</h3>
       <p>Hosted the Andaz-e-Bayan Aur event.</p>
     </article>
     <article class="content-card" data-topic="Leadership">
       <div class="achievement-year">2024–2025</div>
-      <a style="--tone:#205371;--light:#008877" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/people-with-hands-gathered-in-the-middle-ABVE1cyT7hk" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Camylla Battani on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>ZDS + ZBDS</b><small>Community service</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1542323228-002ac256e7b8?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" width="960" height="540" alt="Related photograph: People joining hands to represent teamwork and community service; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
+      <a style="--tone:#205371;--light:#008877" class="achievement-visual achievement-visual--photo" href="https://unsplash.com/photos/people-with-hands-gathered-in-the-middle-ABVE1cyT7hk" target="_blank" rel="noopener noreferrer" aria-label="View related photograph by Camylla Battani on Unsplash (not a photograph of this achievement)"><div class="ri-cover" aria-hidden="true"><b>ZDS + ZBDS</b><small>Community service</small></div><img width="960" height="540" data-backup="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?fit=crop&amp;w=840&amp;h=472&amp;q=80" src="https://images.unsplash.com/photo-1542323228-002ac256e7b8?auto=format&amp;fit=crop&amp;w=960&amp;h=540&amp;q=85" alt="Related photograph: People joining hands to represent teamwork and community service; not a photo of the actual achievement" loading="eager" fetchpriority="low" decoding="async"><span>Related photo · Unsplash ↗</span></a>
       <h3>Executive Member — ZDS &amp; ZBDS</h3>
       <p>Served as an Executive Member of the Zakariyan Debating Society and Zakariyan Blood Donating Society.</p>
     </article>
@@ -1137,11 +1183,14 @@ root.querySelector('#ri-chat').onclick=()=>setChat(true);
    if(img.dataset.backup){
     const src=img.dataset.backup;
     delete img.dataset.backup;
-    const local=src.startsWith('previews/');
-    const label=local?'Website preview':'Related photo';
-    box.querySelector('span').textContent=label;
-    img.alt=label+' for '+box.closest('article').querySelector('h3').textContent;
-    box.href=src;
+    const local=src.startsWith('previews/')||src.startsWith('data:image/');
+    const label=local?'Website preview':'Related photo · Unsplash';
+    const title=box.closest('article').querySelector('h3').textContent;
+    const caption=box.querySelector('span');
+    if(caption)caption.textContent=label+' ↗';
+    img.alt=local?'Related website preview for '+title:'Related photograph for '+title+' (not a photograph of the actual achievement)';
+    box.setAttribute('aria-label','View '+img.alt);
+    if(box.tagName==='A')box.href=src;
     img.src=src;
     return;
    }
@@ -1403,5 +1452,97 @@ function sendMsg(){
   }, true);
 })();
 </script>
+
+<script id="ri-cinematic-motion">
+(() => {
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const fine=matchMedia('(hover: hover) and (pointer: fine)');
+ const nodes=[...document.querySelectorAll('#projects .ri-stage,#artifacts .content-card,#achievements .content-card')];
+ const hero=document.getElementById('hero');
+ const animations=new Set();
+ const ease='cubic-bezier(.16,.8,.25,1)';
+ function animate(el,frames,timing){
+  if(motion.matches||!el.animate)return;
+  let a=el.animate(frames,{easing:ease,fill:'none',...timing});
+  animations.add(a);
+  a.onfinish=a.oncancel=()=>animations.delete(a);
+ }
+ function cinematicHero(){
+  if(motion.matches||!hero)return;
+  const rect=hero.getBoundingClientRect();
+  if(rect.bottom<0||rect.top>innerHeight)return;
+  [...hero.children].forEach((el,i)=>{
+   const portrait=el.classList.contains('ri-portrait');
+   animate(el,[
+    {opacity:.55,transform:portrait?'perspective(1200px) rotateY(-13deg) translateY(18px) scale(.95)':'perspective(1000px) translateY(20px) rotateX(5deg)'},
+    {opacity:1,transform:'none'}
+   ],{duration:portrait?1050:760,delay:Math.min(i*55,180)});
+  });
+ }
+ let introWasOpen=!!document.getElementById('ri-intro');
+ if(window.MutationObserver){
+  new MutationObserver(()=>{
+   const intro=!!document.getElementById('ri-intro');
+   if(introWasOpen&&!intro)cinematicHero();
+   introWasOpen=intro;
+  }).observe(document.body,{childList:true});
+ }
+ if(!introWasOpen)requestAnimationFrame(cinematicHero);
+ nodes.forEach(card=>{
+  card.classList.add('ri-depth');
+  let shine=document.createElement('span');shine.className='ri-3d-shine';shine.setAttribute('aria-hidden','true');card.append(shine);
+  function reset(){
+   card.classList.remove('ri-tilting');
+   card.style.setProperty('--ri-rx','0deg');card.style.setProperty('--ri-ry','0deg');
+  }
+  card.addEventListener('pointermove',event=>{
+   if(motion.matches||!fine.matches||event.pointerType!=='mouse')return;
+   // Use the stable layout dimensions rather than accumulating transforms.
+   const r=card.getBoundingClientRect();
+   const x=Math.max(0,Math.min(1,(event.clientX-r.left)/r.width));
+   const y=Math.max(0,Math.min(1,(event.clientY-r.top)/r.height));
+   card.classList.add('ri-tilting');
+   card.style.setProperty('--ri-rx',((.5-y)*12).toFixed(2)+'deg');
+   card.style.setProperty('--ri-ry',((x-.5)*12).toFixed(2)+'deg');
+   card.style.setProperty('--ri-lx',(x*100).toFixed(1)+'%');
+   card.style.setProperty('--ri-ly',(y*100).toFixed(1)+'%');
+  },{passive:true});
+  card.addEventListener('pointerleave',reset);
+  card.addEventListener('pointercancel',reset);
+  card.addEventListener('focusout',reset);
+ });
+ if(window.IntersectionObserver){
+  const io=new IntersectionObserver(entries=>{
+   // Do not start a scroll reveal behind the opening modal.
+   for(const entry of entries){
+    if(!entry.isIntersecting||document.getElementById('ri-intro'))continue;
+    io.unobserve(entry.target);
+    entry.target.dataset.riRevealed="true";
+    const n=nodes.indexOf(entry.target);
+    animate(entry.target,[
+     {opacity:.66,transform:'perspective(1150px) translateY(25px) rotateX(9deg) rotateY(-3deg) scale(.976)'},
+     {opacity:1,transform:'none'}
+    ],{duration:720,delay:(n%3)*70});
+   }
+  },{threshold:.14});
+  nodes.forEach(n=>io.observe(n));
+  // Re-observe when a deep-linked section was visible beneath the intro.
+  if(window.MutationObserver){
+   let opening=!!document.getElementById('ri-intro');
+   new MutationObserver(()=>{
+    const now=!!document.getElementById('ri-intro');
+    if(opening&&!now)nodes.forEach(n=>{if(!n.dataset.riRevealed){io.unobserve(n);io.observe(n)}});
+    opening=now;
+   }).observe(document.body,{childList:true});
+  }
+ }
+ motion.addEventListener('change',()=>{
+  if(!motion.matches)return;
+  animations.forEach(a=>a.cancel());
+  nodes.forEach(n=>n.classList.remove('ri-tilting'));
+ });
+})();
+</script>
+
 </body>
 </html>
